@@ -44,6 +44,14 @@
     // "/heavy-hauling" resolves to heavy-hauling.html, and the .html URL
     // redirects to the clean one.
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Search-engine ownership proofs must answer 200 at their exact .html
+    // path, but html_handling above redirects .html to the clean form before
+    // the Worker ever runs. Routing just these paths to the Worker first lets
+    // it serve the file as-is. Everything else keeps asset-first serving.
+    // /api/* must be listed too: once this is an array, paths outside it are
+    // handled by assets alone and never reach the Worker, which silently broke
+    // the contact endpoint.
+    "run_worker_first": ["/api/*", "/google*"]
   }
 }

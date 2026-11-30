@@ -63,6 +63,23 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Search-engine ownership proofs must answer 200 at their exact .html
+    // path. Asset html_handling redirects any .html URL to its clean form, and
+    // a verifier that does not follow the redirect reports the file missing —
+    // so serve these directly instead of letting the redirect happen.
+    if (/^\/google[0-9a-f]+\.html$/i.test(url.pathname)) {
+      const clean = new URL(request.url);
+      clean.pathname = url.pathname.replace(/\.html$/i, "");
+      const asset = await env.ASSETS.fetch(new Request(clean, request));
+      if (asset.status === 200) {
+        return new Response(asset.body, {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
+      return asset;
+    }
+
     // Anything that isn't the form endpoint goes back to asset handling, which
     // applies not_found_handling and serves the branded 404 page.
     if (url.pathname !== "/api/contact") {
