@@ -17,6 +17,12 @@ cp -R images dist/
 # without them the sitemap and favicon 404 even though they exist in the repo.
 cp sitemap.xml robots.txt favicon.ico dist/
 
+# Search-engine ownership proofs, if present. Each must stay reachable at the
+# site root or the verification silently lapses later.
+for proof in google*.html BingSiteAuth.xml; do
+  [ -e "$proof" ] && cp "$proof" dist/
+done
+
 # Strip macOS metadata that can sneak into the image folder.
 find dist -name '.DS_Store' -delete
 
