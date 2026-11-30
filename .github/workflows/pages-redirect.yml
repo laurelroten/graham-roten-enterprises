@@ -1,0 +1,53 @@
+name: Publish redirect to grenterprisesllc.com
+
+# The old GitHub Pages address was the only public copy of this site for about
+# 13 months, so it holds whatever inbound links and search presence exist.
+# Unpublishing it would 404 all of that. Instead this workflow replaces it with
+# a per-page redirect to the real domain, so visitors and crawlers are passed
+# along rather than dropped.
+#
+# This does NOT publish the website. The site itself deploys to Cloudflare
+# Workers via `npm run cf:deploy` — see README.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two Pages deploys at once, and let a newer push win.
+concurrency:
+  group: pages-redirect
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the redirect pages
+        run: ./scripts/build-redirect.sh
+
+      - name: Fail if the redirect site is empty
+        run: |
+          count=$(find redirect-site -name '*.html' | wc -l)
+          echo "redirect pages: $count"
+          if [ "$count" -lt 2 ]; then
+            echo "::error::redirect-site looks empty; refusing to publish"
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: redirect-site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

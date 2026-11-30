@@ -30,3 +30,6 @@ package-lock.json
 # Cloudflare build output
 dist/
 .wrangler/
+
+# Redirect site published to the old GitHub Pages address
+redirect-site/

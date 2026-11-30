@@ -135,7 +135,22 @@ Test configuration in `playwright.config.js` includes:
   Pointing Wrangler at the repo root instead uploads ~2700 files; a `.assetsignore`
   was tried and is not honoured
 - `src/index.js` handles `POST /api/contact`; all other paths are served as assets
-- The GitHub Pages workflow was removed — Cloudflare is the only deploy target
+- Cloudflare is the only deploy target for the website itself
+
+### The GitHub Pages address is a redirect, not the site
+
+`laurelroten.github.io/graham-roten-enterprises/` was the only public copy from
+July 2025 until September 2026, so it holds whatever inbound links and search
+presence exist. It is not unpublished — that would 404 all of it. Instead
+`.github/workflows/pages-redirect.yml` publishes `scripts/build-redirect.sh`
+output there: one page per old URL, each with a `rel=canonical` and an instant
+meta refresh to the matching page on grenterprisesllc.com.
+
+- Do not put site content in that workflow; it only ever publishes redirects
+- GitHub Pages must stay enabled, with Source set to GitHub Actions
+- A catch-all `404.html` exists for people, but GitHub serves it with a 404
+  status, so no search credit passes through it — that is why there is one
+  real file per known path
 
 ## Important Notes
 

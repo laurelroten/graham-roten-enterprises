@@ -23,8 +23,22 @@ assets and handles `POST /api/contact`.
 Custom domains `grenterprisesllc.com` and `www.grenterprisesllc.com` are attached in
 `wrangler.jsonc`; Cloudflare manages their DNS records.
 
-The site was previously auto-deployed to GitHub Pages. That workflow has been removed —
-Cloudflare is now the only deployment target.
+### The old GitHub Pages address
+
+`laurelroten.github.io/graham-roten-enterprises/` hosted this site from July 2025
+until September 2026. It is not the site any more, and it is not unpublished
+either — unpublishing would break every link and search result pointing at it.
+
+`.github/workflows/pages-redirect.yml` publishes a redirect there on every push
+to `main`: one page per old URL, each pointing at the matching page on
+grenterprisesllc.com. Build it locally with:
+
+```bash
+./scripts/build-redirect.sh
+```
+
+That workflow never publishes site content. Cloudflare is the only deployment
+target for the website itself.
 
 ## Future Work
 
