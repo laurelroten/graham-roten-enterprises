@@ -21,21 +21,22 @@ test.describe('Homepage Tests', () => {
     await expect(page.locator('.company-name')).toContainText('GR Enterprises');
   });
 
-  test('should show a dismissible work-in-progress notice', async ({ page }) => {
-    const notice = page.locator('#site-notice');
-    await expect(notice).toBeVisible();
+  test('should not tell visitors the site is unfinished', async ({ page }) => {
+    // The work-in-progress notice was removed at launch. Its CSS and dismiss
+    // handler remain so it can be reinstated, so assert the markup stays out
+    // rather than trusting that nobody pastes it back.
+    await expect(page.locator('#site-notice')).toHaveCount(0);
+  });
 
-    // The point of the notice is the phone number, so it must be callable.
-    // Desktop and mobile carry different copy lengths, only one rendered at a
-    // time, so match the visible one rather than the first in the DOM.
-    await expect(notice.locator('a[href="tel:+18282625593"]:visible')).toBeVisible();
+  test('should expose structured data for local search', async ({ page }) => {
+    const ld = page.locator('script[type="application/ld+json"]');
+    await expect(ld).toHaveCount(1);
 
-    // Dismissing hides it and is remembered on the next page load.
-    await notice.locator('.site-notice-close').click();
-    await expect(notice).toBeHidden();
-
-    await page.reload();
-    await expect(page.locator('#site-notice')).toBeHidden();
+    const parsed = JSON.parse(await ld.innerText());
+    expect(parsed['@type']).toBe('GeneralContractor');
+    expect(parsed.telephone).toBe('+1-828-262-5593');
+    expect(parsed.address.addressLocality).toBe('Boone');
+    expect(parsed.hasOfferCatalog.itemListElement.length).toBe(8);
   });
 
   test('should have working navigation menu', async ({ page }) => {

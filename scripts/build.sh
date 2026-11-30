@@ -13,6 +13,10 @@ cp ./*.html dist/
 cp style.css script.js dist/
 cp -R images dist/
 
+# Crawler-facing files. These live at the site root and are easy to forget —
+# without them the sitemap and favicon 404 even though they exist in the repo.
+cp sitemap.xml robots.txt favicon.ico dist/
+
 # Strip macOS metadata that can sneak into the image folder.
 find dist -name '.DS_Store' -delete
 
