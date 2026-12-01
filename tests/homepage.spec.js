@@ -46,7 +46,9 @@ test.describe('Homepage Tests', () => {
     expect(parsed['@type']).toBe('GeneralContractor');
     expect(parsed.telephone).toBe('+1-828-262-5593');
     expect(parsed.address.addressLocality).toBe('Boone');
-    expect(parsed.hasOfferCatalog.itemListElement.length).toBe(8);
+    // His six services, matching the homepage cards.
+    expect(parsed.hasOfferCatalog.itemListElement.length).toBe(6);
+    expect(parsed.openingHoursSpecification[0].opens).toBe('07:00');
   });
 
   test('should have working navigation menu', async ({ page }) => {
@@ -78,7 +80,7 @@ test.describe('Homepage Tests', () => {
     await expect(page.locator('.hero-subtitle')).toContainText('Comprehensive site services');
     // The business card's own tagline.
     await expect(page.locator('.hero-quote')).toContainText('estimate on any job');
-    await expect(page.locator('.hero-lockup')).toHaveAttribute('aria-label', 'GR Enterprises');
+    await expect(page.locator('img.hero-lockup')).toHaveAttribute('alt', 'GR Enterprises');
     
     // Check hero buttons
     await expect(page.locator('.hero-buttons .btn-primary')).toContainText('Our Services');
@@ -103,20 +105,30 @@ test.describe('Homepage Tests', () => {
     
     // Check all service cards are present
     const serviceCards = page.locator('.service-card');
-    await expect(serviceCards).toHaveCount(8);
+    // His six services, in the order he gave them.
+    await expect(serviceCards).toHaveCount(6);
     
     // Check first service card content
     const firstCard = serviceCards.first();
-    await expect(firstCard.locator('h3')).toContainText('Heavy Hauling');
+    await expect(firstCard.locator('h3')).toContainText('Commercial Site Work');
     await expect(firstCard.locator('.service-learn-more')).toContainText('Learn More');
   });
 
   test('should have working service card links', async ({ page }) => {
     // Scope to the service card. A bare href selector also matches the
     // Recent Projects tile pointing at the same page, which trips strict mode.
-    const heavyHaulingLink = page.locator('.service-card a[href="heavy-hauling.html"]');
-    await expect(heavyHaulingLink).toBeVisible();
-    await expect(heavyHaulingLink).toHaveAttribute('href', 'heavy-hauling.html');
+    const link = page.locator('.service-card a[href="commercial-site-work.html"]');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', 'commercial-site-work.html');
+  });
+
+  test('should list his hauling and business hours', async ({ page }) => {
+    await expect(page.locator('#hauling h2')).toContainText('Hauling');
+    await expect(page.locator('#hauling')).toContainText('50,000 tons');
+    await expect(page.locator('.hauling-col')).toHaveCount(2);
+    await expect(page.locator('.hauling-col').first().locator('li')).toHaveCount(6);
+    await expect(page.locator('.hauling-col').last().locator('li')).toHaveCount(5);
+    await expect(page.locator('.contact-details')).toContainText(['7:00 AM']);
   });
 
   test('should display equipment showcase', async ({ page }) => {

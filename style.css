@@ -811,7 +811,7 @@ h5, h6 {
 
 .projects-section {
   padding: 6rem 0;
-  background: var(--white);
+  background: var(--gray-100);
 }
 
 .projects-grid {
@@ -1469,37 +1469,12 @@ textarea:focus-visible,
    Card aesthetic: logo lockup, photo grids, gallery page, photo viewer
    ========================================================================== */
 
-/* ---- Hero lockup: the card front's mark with "Enterprises" in script ---- */
+/* ---- Hero lockup: GR's own logo file, white, as on the card front ---- */
 .hero-lockup {
-  --lockup: clamp(140px, 19vw, 215px);
-  position: relative;
-  width: var(--lockup);
-  margin: 0 auto calc(var(--lockup) * 0.32);
-}
-
-.hero-lockup img {
   display: block;
-  width: 100%;
+  width: clamp(190px, 25vw, 300px);
   height: auto;
-  filter: brightness(0) invert(1);
-}
-
-.hero-lockup-script {
-  position: absolute;
-  left: -50%;
-  right: -50%;
-  top: 56%;
-  font-family: "Allison", "Brush Script MT", cursive;
-  font-size: calc(var(--lockup) * 0.5);
-  font-weight: 400;
-  line-height: 1;
-  color: var(--white);
-  text-align: center;
-  white-space: nowrap;
-  text-transform: none;
-  letter-spacing: 0;
-  transform: rotate(-6deg);
-  pointer-events: none;
+  margin: 0 auto 1.75rem;
 }
 
 /* ---- Photo grids ---- */
@@ -1815,4 +1790,95 @@ textarea:focus-visible,
 
 @media (max-width: 640px) {
   .work-grid--service { grid-template-columns: 1fr; }
+}
+
+/* ---- Hauling: the card back's two-column layout ----
+   Bold uppercase column titles, navy square bullets, and a thin navy rule
+   between the columns, like the divider between SERVICES and CONTACT. */
+.hauling-section {
+  padding: 6rem 0;
+  background: var(--white);
+}
+
+.hauling-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hauling-col {
+  padding: 0 3rem;
+}
+
+.hauling-col + .hauling-col {
+  border-left: 2px solid var(--navy);
+}
+
+.hauling-col h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  margin-bottom: 1.25rem;
+}
+
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.card-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 1.05rem;
+  color: var(--text-color);
+}
+
+.card-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--navy);
+}
+
+@media (max-width: 768px) {
+  .hauling-columns {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hauling-col {
+    padding: 0;
+  }
+
+  /* Stacked, the divider becomes a rule above the second list. */
+  .hauling-col + .hauling-col {
+    border-left: 0;
+    border-top: 2px solid var(--navy);
+    padding-top: 2.5rem;
+  }
+
+  /* "50,000+" is the widest figure and the stats run two-up here. */
+  .stat-number {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+/* Card buttons line up along the bottom of each row, whatever the length of
+   the description above them. */
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card .service-learn-more {
+  margin-top: auto;
 }

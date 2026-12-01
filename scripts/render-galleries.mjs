@@ -36,10 +36,10 @@ if (missing.length) {
 
 const LABEL = {
   "heavy-hauling": "Heavy Hauling",
-  "gravel-stone": "Gravel & Stone",
+  "gravel-stone": "Materials",
   "site-preparation": "Site Preparation",
   "residential": "Residential",
-  "equipment-transport": "Equipment Transport",
+  "equipment-transport": "Mobilization",
   "septic": "Septic",
   "welding": "Welding",
   "equipment-services": "Equipment",

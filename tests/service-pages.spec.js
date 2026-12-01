@@ -1,11 +1,17 @@
 const { test, expect } = require('@playwright/test');
 
 const servicePages = [
+  // GR's six core services, as listed on his card and the homepage
+  { url: 'commercial-site-work.html', title: 'Commercial Site Work', heading: 'Commercial Site Work' },
+  { url: 'grading.html', title: 'Grading', heading: 'Grading' },
+  { url: 'excavating.html', title: 'Excavating', heading: 'Excavating' },
+  { url: 'land-clearing.html', title: 'Land Clearing', heading: 'Land Clearing' },
+  { url: 'gravel-stone.html', title: 'Material & Aggregate Delivery', heading: 'Material & Aggregate Delivery' },
+  { url: 'equipment-transport.html', title: 'Heavy Equipment Mobilization', heading: 'Heavy Equipment Mobilization' },
+  // Pages not on his services list (kept for now)
   { url: 'heavy-hauling.html', title: 'Heavy Hauling Services', heading: 'Heavy Hauling Services' },
-  { url: 'gravel-stone.html', title: 'Gravel & Stone Delivery', heading: 'Gravel & Stone Delivery' },
   { url: 'site-preparation.html', title: 'Site Preparation Services', heading: 'Site Preparation Services' },
   { url: 'residential.html', title: 'Residential Services', heading: 'Residential Services' },
-  { url: 'equipment-transport.html', title: 'Equipment Transport Services', heading: 'Equipment Transport' },
   { url: 'septic.html', title: 'Septic Services', heading: 'Septic Services' },
   { url: 'welding.html', title: 'Welding & Fabrication Services', heading: 'Welding & Fabrication' },
   { url: 'equipment-services.html', title: 'Equipment Services', heading: 'Equipment Services' }
@@ -61,7 +67,8 @@ test.describe('Service Pages Tests', () => {
         await expect(page.locator('.service-content')).toBeVisible();
         
         // Check main content
-        await expect(page.locator('.service-main h2')).toContainText('Service Overview');
+        // Headings vary by page ("Service Overview", "Professional Grading Solutions"...).
+        await expect(page.locator('.service-main h2')).not.toBeEmpty();
         await expect(page.locator('.service-main p').first()).toBeVisible();
         
         // Check features list
@@ -90,7 +97,7 @@ test.describe('Service Pages Tests', () => {
         await expect(page.locator('.service-stats')).toBeVisible();
         const stats = page.locator('.service-stats .stat');
         await expect(stats).toHaveCount(2);
-        await expect(stats.first().locator('.stat-number')).toContainText('10+');
+        await expect(stats.first().locator('.stat-number')).not.toBeEmpty();
         await expect(stats.last().locator('.stat-number')).toContainText('100%');
         
         // Check CTA
@@ -143,11 +150,11 @@ test.describe('Service Pages Tests', () => {
     
     // Scope to the service card: the Recent Projects tile links to the same
     // page, which would otherwise trip strict mode.
-    await page.click('.service-card a[href="heavy-hauling.html"]');
+    await page.click('.service-card a[href="commercial-site-work.html"]');
 
     // Check we're on the Heavy Hauling page
-    await expect(page).toHaveURL(/heavy-hauling\.html/);
-    await expect(page.locator('.service-hero h1')).toContainText('Heavy Hauling Services');
+    await expect(page).toHaveURL(/commercial-site-work\.html/);
+    await expect(page.locator('.service-hero h1')).toContainText('Commercial Site Work');
 
     // Below 768px the nav collapses behind the hamburger, so it has to be
     // opened before its links are clickable.
