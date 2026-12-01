@@ -10,7 +10,7 @@ rm -rf dist
 mkdir -p dist
 
 cp ./*.html dist/
-cp style.css script.js pay.js dist/
+cp style.css script.js dist/
 cp -R images dist/
 # Build bookkeeping for the photo pipeline, not a site asset.
 rm -f dist/images/work/manifest.json
@@ -21,8 +21,6 @@ cp sitemap.xml robots.txt favicon.ico dist/
 
 # Cloudflare reads this for permanent redirects from retired pages.
 cp _redirects dist/
-# Response headers, including the payment page's security policy.
-cp _headers dist/
 
 # Search-engine ownership proofs, if present. Each must stay reachable at the
 # site root or the verification silently lapses later.

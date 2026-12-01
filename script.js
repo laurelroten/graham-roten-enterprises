@@ -226,9 +226,9 @@ function setupWorkFilters() {
   apply('all');
 }
 
-// Wired here rather than with onclick="" attributes: the payment page sends a
-// Content Security Policy (Square requires one), and a strict policy blocks
-// inline handlers — the menu would silently stop working there.
+// Wired here rather than with onclick="" attributes, so the site keeps working
+// under a strict Content Security Policy (which blocks inline handlers) if one
+// is added — the paused Square payment page needed one.
 document.addEventListener('DOMContentLoaded', function () {
   const toggle = document.querySelector('.menu-toggle');
   if (toggle) toggle.addEventListener('click', toggleMenu);

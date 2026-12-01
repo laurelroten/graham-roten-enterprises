@@ -1,5 +1,3 @@
-import { handlePay, payConfig } from "./payments.js";
-
 /**
  * Contact form handler.
  *
@@ -81,10 +79,6 @@ export default {
       }
       return asset;
     }
-
-    // Bill payments through Square — see src/payments.js.
-    if (url.pathname === "/api/pay/config") return payConfig(env);
-    if (url.pathname === "/api/pay") return handlePay(request, env);
 
     // Anything that isn't the form endpoint goes back to asset handling, which
     // applies not_found_handling and serves the branded 404 page.
