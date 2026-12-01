@@ -103,9 +103,9 @@ test.describe('Service Pages Tests', () => {
         await expect(page.locator('.service-gallery')).toBeVisible();
         await expect(page.locator('.service-gallery h2')).toBeVisible();
         
-        // Check gallery grid
-        await expect(page.locator('.gallery-grid')).toBeVisible();
-        const galleryImages = page.locator('.gallery-grid img');
+        // Pages with job photos use the photo grid; welding keeps its own
+        // gallery-grid images, so accept either.
+        const galleryImages = page.locator('.service-gallery .work-grid img, .service-gallery .gallery-grid img');
         await expect(galleryImages.first()).toBeVisible();
         
         // Check that images have proper alt text

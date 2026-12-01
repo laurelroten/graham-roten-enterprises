@@ -40,6 +40,12 @@ grenterprisesllc.com. Build it locally with:
 That workflow never publishes site content. Cloudflare is the only deployment
 target for the website itself.
 
+## Photos
+
+Job and equipment photos are classified in `scripts/photos.json`, processed with
+`scripts/process-photos.mjs` (resize, WebP, metadata stripped) and placed with
+`scripts/render-galleries.mjs`. See `CLAUDE.md` for the full steps.
+
 ## Future Work
 
 A company logo will be added in a future update. The current site uses a text placeholder for the logo.

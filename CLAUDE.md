@@ -76,7 +76,18 @@ Each service has a dedicated page following consistent structure:
 - Responsive design with mobile-first approach
 - Grid and flexbox layouts throughout
 - Hover effects and transitions for interactive elements
-- Consistent color scheme: primary (#1a1a1a), highlight (#ff6b35), text (#333)
+- The look is taken from GR's business card, which the client chose as the
+  reference. Palette (sampled from the card, defined in `:root`): navy accent
+  `#0b3d86`, deep navy `#0e2341`, slate `#546987`, charcoal `#323232`, mist
+  greys `#eeeded`/`#e3e3e3`/`#cbcacb`. No orange — the old orange gradient was
+  removed because it isn't on the card
+- Card front (slate deepening to navy) = hero and dark bands; card back (white,
+  misty greys, navy square bullets) = body sections
+- h1/h2 are bold, uppercase, widely tracked, as on the card. Montserrat
+  throughout; Allison is used only for the script "Enterprises" in the hero
+  logo lockup (loaded on index.html only)
+- The layered ridgelines with spruce trees are generated SVGs:
+  `node scripts/make-ridges.mjs` writes `images/ridges-{hero,footer,light}.svg`
 
 ### JavaScript Features
 - Mobile navigation toggle
@@ -99,6 +110,26 @@ Test configuration in `playwright.config.js` includes:
 - Automatic local server startup
 - Screenshot and video capture on failures
 - CI-specific configurations
+
+## Photos
+
+Job and equipment photos run through a small pipeline. To add or change photos:
+
+1. Put the originals in a folder (they are not committed — only processed
+   versions are).
+2. Add an entry per photo to `scripts/photos.json`: `kind` (job | equipment),
+   `status`, `service` (matches a service page filename), `caption`, `alt`.
+   `featured: n` puts it on the homepage in that order. Phone screenshots need
+   `"crop": "screenshot"`; sideways photos need `"rotate": 90|180|270`;
+   `"trim"` shaves edges (fractions). `"exclude"` keeps a photo off the site
+   with a reason.
+3. `node scripts/process-photos.mjs "/path/to/originals"` — writes WebP at 800
+   and 1600 wide to `images/work/`, strips all metadata (including GPS).
+4. `node scripts/render-galleries.mjs` — fills the marker blocks in the HTML
+   (homepage featured grids, `work.html`, each service page gallery and hero).
+   Safe to re-run; it only rewrites content between markers.
+
+Do not hand-edit HTML between `<!-- gallery:... -->` markers; it is regenerated.
 
 ## Development Guidelines
 

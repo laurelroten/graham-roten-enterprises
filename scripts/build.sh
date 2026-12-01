@@ -12,6 +12,8 @@ mkdir -p dist
 cp ./*.html dist/
 cp style.css script.js dist/
 cp -R images dist/
+# Build bookkeeping for the photo pipeline, not a site asset.
+rm -f dist/images/work/manifest.json
 
 # Crawler-facing files. These live at the site root and are easy to forget —
 # without them the sitemap and favicon 404 even though they exist in the repo.

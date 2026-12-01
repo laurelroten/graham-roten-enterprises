@@ -76,7 +76,9 @@ test.describe('Homepage Tests', () => {
     // Check hero content
     await expect(page.locator('.hero-content h1')).toContainText('Construction Services & Materials Delivery');
     await expect(page.locator('.hero-subtitle')).toContainText('Comprehensive site services');
-    await expect(page.locator('.hero-quote')).toContainText('GRE');
+    // The business card's own tagline.
+    await expect(page.locator('.hero-quote')).toContainText('estimate on any job');
+    await expect(page.locator('.hero-lockup')).toHaveAttribute('aria-label', 'GR Enterprises');
     
     // Check hero buttons
     await expect(page.locator('.hero-buttons .btn-primary')).toContainText('Our Services');
@@ -122,19 +124,40 @@ test.describe('Homepage Tests', () => {
     await expect(page.locator('.equipment-section')).toBeVisible();
     await expect(page.locator('.equipment-section h2')).toContainText('Our Fleet & Equipment');
     
-    // Check equipment items
-    const equipmentItems = page.locator('.equipment-item');
-    await expect(equipmentItems).toHaveCount(6);
+    // The six featured equipment photos, each with a caption.
+    const tiles = page.locator('.equipment-section .work-tile');
+    await expect(tiles).toHaveCount(6);
+    await expect(tiles.first().locator('figcaption')).not.toBeEmpty();
   });
 
   test('should display projects section', async ({ page }) => {
     // Check projects section
     await expect(page.locator('.projects-section')).toBeVisible();
-    await expect(page.locator('.projects-section h2')).toContainText('Recent Projects');
-    
-    // Check project items
-    const projectItems = page.locator('.project-item');
-    await expect(projectItems).toHaveCount(6);
+    await expect(page.locator('.projects-section h2')).toContainText('Recent Work');
+
+    // The nine featured job photos, and a way through to the full gallery.
+    await expect(page.locator('.projects-section .work-tile')).toHaveCount(9);
+    await expect(page.locator('.projects-section a[href="work.html"]')).toBeVisible();
+  });
+
+  test('should open a photo in the viewer and close it again', async ({ page }) => {
+    const first = page.locator('.projects-section .work-tile-link').first();
+    await first.scrollIntoViewIfNeeded();
+    await first.click();
+
+    const viewer = page.locator('dialog.lightbox');
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator('.lightbox-count')).toHaveText('1 / 9');
+    // Page scroll is locked only while the viewer is open.
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
+
+    await viewer.locator('.lightbox-next').click();
+    await expect(viewer.locator('.lightbox-count')).toHaveText('2 / 9');
+
+    // Closing from the button must release the scroll lock; it once stayed on.
+    await viewer.locator('.lightbox-close').click();
+    await expect(viewer).toBeHidden();
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('visible');
   });
 
   test('should display about section', async ({ page }) => {

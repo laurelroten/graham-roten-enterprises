@@ -1,0 +1,971 @@
+{
+  "boulder-retaining-wall": {
+    "source": "IMG_6380.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "boulder-retaining-wall-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 122338
+      },
+      "1600": {
+        "file": "boulder-retaining-wall-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 355740
+      }
+    }
+  },
+  "valley-grading-dozer": {
+    "source": "IMG_8463.jpg",
+    "width": 1835,
+    "height": 1452,
+    "sizes": {
+      "800": {
+        "file": "valley-grading-dozer-800.webp",
+        "width": 800,
+        "height": 633,
+        "bytes": 109722
+      },
+      "1600": {
+        "file": "valley-grading-dozer-1600.webp",
+        "width": 1600,
+        "height": 1266,
+        "bytes": 389416
+      }
+    }
+  },
+  "valley-foundation-excavation": {
+    "source": "IMG_6521.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "valley-foundation-excavation-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 128802
+      },
+      "1600": {
+        "file": "valley-foundation-excavation-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 435388
+      }
+    }
+  },
+  "wooded-gravel-drive": {
+    "source": "IMG_1502.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "wooded-gravel-drive-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 257538
+      },
+      "1600": {
+        "file": "wooded-gravel-drive-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 1005052
+      }
+    }
+  },
+  "stormwater-chambers": {
+    "source": "IMG_8399.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "stormwater-chambers-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 88374
+      },
+      "1600": {
+        "file": "stormwater-chambers-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 315114
+      }
+    }
+  },
+  "septic-drain-field": {
+    "source": "IMG_7483.jpeg",
+    "width": 1244,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "septic-drain-field-800.webp",
+        "width": 676,
+        "height": 1200,
+        "bytes": 177484
+      },
+      "1600": {
+        "file": "septic-drain-field-1600.webp",
+        "width": 1244,
+        "height": 2208,
+        "bytes": 442624
+      }
+    }
+  },
+  "mountain-slope-stabilized": {
+    "source": "IMG_1435.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "mountain-slope-stabilized-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 200228
+      },
+      "1600": {
+        "file": "mountain-slope-stabilized-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 598016
+      }
+    }
+  },
+  "cleared-building-pad": {
+    "source": "IMG_1552.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "cleared-building-pad-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 151410
+      },
+      "1600": {
+        "file": "cleared-building-pad-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 589220
+      }
+    }
+  },
+  "footings-complete": {
+    "source": "IMG_1514.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "footings-complete-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 210994
+      },
+      "1600": {
+        "file": "footings-complete-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 683258
+      }
+    }
+  },
+  "grading-field-autumn": {
+    "source": "IMG_8459.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "grading-field-autumn-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 114700
+      },
+      "1600": {
+        "file": "grading-field-autumn-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 404210
+      }
+    }
+  },
+  "homesite-final-grading": {
+    "source": "IMG_7673.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "homesite-final-grading-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 81242
+      },
+      "1600": {
+        "file": "homesite-final-grading-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 293858
+      }
+    }
+  },
+  "mountain-access-road-cut": {
+    "source": "IMG_1411.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "mountain-access-road-cut-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 177702
+      },
+      "1600": {
+        "file": "mountain-access-road-cut-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 447668
+      }
+    }
+  },
+  "culvert-crossing": {
+    "source": "IMG_0352.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "culvert-crossing-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 151274
+      },
+      "1600": {
+        "file": "culvert-crossing-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 583326
+      }
+    }
+  },
+  "site-grading-trucks": {
+    "source": "IMG_2070.jpeg",
+    "width": 1080,
+    "height": 1920,
+    "sizes": {
+      "800": {
+        "file": "site-grading-trucks-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 120474
+      },
+      "1600": {
+        "file": "site-grading-trucks-1600.webp",
+        "width": 1080,
+        "height": 1920,
+        "bytes": 297898
+      }
+    }
+  },
+  "home-foundation-excavation": {
+    "source": "IMG_9472.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "home-foundation-excavation-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 217460
+      },
+      "1600": {
+        "file": "home-foundation-excavation-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 786476
+      }
+    }
+  },
+  "wooded-lot-clearing": {
+    "source": "IMG_0204.jpg",
+    "width": 1290,
+    "height": 1706,
+    "sizes": {
+      "800": {
+        "file": "wooded-lot-clearing-800.webp",
+        "width": 800,
+        "height": 1058,
+        "bytes": 282968
+      },
+      "1600": {
+        "file": "wooded-lot-clearing-1600.webp",
+        "width": 1290,
+        "height": 1706,
+        "bytes": 694190
+      }
+    }
+  },
+  "cleared-lot": {
+    "source": "IMG_7433.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "cleared-lot-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 282508
+      },
+      "1600": {
+        "file": "cleared-lot-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 971616
+      }
+    }
+  },
+  "farm-gravel-drive": {
+    "source": "IMG_0356.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "farm-gravel-drive-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 205332
+      },
+      "1600": {
+        "file": "farm-gravel-drive-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 845194
+      }
+    }
+  },
+  "wooded-gravel-drive-curve": {
+    "source": "IMG_1501.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "wooded-gravel-drive-curve-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 274922
+      },
+      "1600": {
+        "file": "wooded-gravel-drive-curve-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 1042626
+      }
+    }
+  },
+  "boulder-wall-steps": {
+    "source": "IMG_6382.jpeg",
+    "width": 1206,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "boulder-wall-steps-800.webp",
+        "width": 655,
+        "height": 1200,
+        "bytes": 157034
+      },
+      "1600": {
+        "file": "boulder-wall-steps-1600.webp",
+        "width": 1206,
+        "height": 2208,
+        "bytes": 366748
+      }
+    }
+  },
+  "boulder-wall-construction": {
+    "source": "IMG_6340.jpg",
+    "width": 2007,
+    "height": 1505,
+    "sizes": {
+      "800": {
+        "file": "boulder-wall-construction-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 136542
+      },
+      "1600": {
+        "file": "boulder-wall-construction-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 512180
+      }
+    }
+  },
+  "new-home-backfill": {
+    "source": "IMG_7652.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "new-home-backfill-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 136544
+      },
+      "1600": {
+        "file": "new-home-backfill-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 345708
+      }
+    }
+  },
+  "mountain-home-site-work": {
+    "source": "IMG_7573.jpeg",
+    "width": 1244,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "mountain-home-site-work-800.webp",
+        "width": 676,
+        "height": 1200,
+        "bytes": 107622
+      },
+      "1600": {
+        "file": "mountain-home-site-work-1600.webp",
+        "width": 1244,
+        "height": 2208,
+        "bytes": 251674
+      }
+    }
+  },
+  "footing-pour": {
+    "source": "IMG_1513.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "footing-pour-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 248738
+      },
+      "1600": {
+        "file": "footing-pour-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 731638
+      }
+    }
+  },
+  "slab-footing-complete": {
+    "source": "IMG_9512.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "slab-footing-complete-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 199482
+      },
+      "1600": {
+        "file": "slab-footing-complete-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 820654
+      }
+    }
+  },
+  "commercial-site-excavation": {
+    "source": "IMG_8350.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "commercial-site-excavation-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 169834
+      },
+      "1600": {
+        "file": "commercial-site-excavation-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 582110
+      }
+    }
+  },
+  "stormwater-chambers-wide": {
+    "source": "IMG_8403.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "stormwater-chambers-wide-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 162764
+      },
+      "1600": {
+        "file": "stormwater-chambers-wide-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 512488
+      }
+    }
+  },
+  "commercial-excavation-liner": {
+    "source": "IMG_8410.jpg",
+    "width": 1512,
+    "height": 2016,
+    "sizes": {
+      "800": {
+        "file": "commercial-excavation-liner-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 163878
+      },
+      "1600": {
+        "file": "commercial-excavation-liner-1600.webp",
+        "width": 1512,
+        "height": 2016,
+        "bytes": 528906
+      }
+    }
+  },
+  "commercial-site-excavators": {
+    "source": "IMG_8419.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "commercial-site-excavators-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 117980
+      },
+      "1600": {
+        "file": "commercial-site-excavators-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 414974
+      }
+    }
+  },
+  "commercial-pad-graded": {
+    "source": "IMG_9461.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "commercial-pad-graded-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 89864
+      },
+      "1600": {
+        "file": "commercial-pad-graded-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 226668
+      }
+    }
+  },
+  "equipment-fleet-row": {
+    "source": "IMG_1284.jpg",
+    "width": 2016,
+    "height": 1512,
+    "sizes": {
+      "800": {
+        "file": "equipment-fleet-row-800.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 114452
+      },
+      "1600": {
+        "file": "equipment-fleet-row-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 407714
+      }
+    }
+  },
+  "dump-truck-blue": {
+    "source": "IMG_0418.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-blue-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 111024
+      },
+      "1600": {
+        "file": "dump-truck-blue-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 248362
+      }
+    }
+  },
+  "excavator-loading-truck": {
+    "source": "IMG_0653.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "excavator-loading-truck-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 116320
+      },
+      "1600": {
+        "file": "excavator-loading-truck-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 273000
+      }
+    }
+  },
+  "lowboy-excavator-haul": {
+    "source": "IMG_9896.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "lowboy-excavator-haul-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 126450
+      },
+      "1600": {
+        "file": "lowboy-excavator-haul-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 339346
+      }
+    }
+  },
+  "semi-truck-shop": {
+    "source": "IMG_0771.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "semi-truck-shop-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 59890
+      },
+      "1600": {
+        "file": "semi-truck-shop-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 134926
+      }
+    }
+  },
+  "dump-trucks-pair": {
+    "source": "IMG_9463.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "dump-trucks-pair-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 106432
+      },
+      "1600": {
+        "file": "dump-trucks-pair-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 276348
+      }
+    }
+  },
+  "lowboy-excavator-transport": {
+    "source": "IMG_0108.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "lowboy-excavator-transport-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 139352
+      },
+      "1600": {
+        "file": "lowboy-excavator-transport-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 349256
+      }
+    }
+  },
+  "lowboy-screener-transport": {
+    "source": "IMG_1930.jpg",
+    "width": 1289,
+    "height": 2085,
+    "sizes": {
+      "800": {
+        "file": "lowboy-screener-transport-800.webp",
+        "width": 742,
+        "height": 1200,
+        "bytes": 104940
+      },
+      "1600": {
+        "file": "lowboy-screener-transport-1600.webp",
+        "width": 1289,
+        "height": 2085,
+        "bytes": 225886
+      }
+    }
+  },
+  "excavator-fleet-lineup": {
+    "source": "IMG_1267.jpeg",
+    "width": 2208,
+    "height": 1242,
+    "sizes": {
+      "800": {
+        "file": "excavator-fleet-lineup-800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 66594
+      },
+      "1600": {
+        "file": "excavator-fleet-lineup-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 221618
+      }
+    }
+  },
+  "equipment-fleet-overhead": {
+    "source": "IMG_1283.jpeg",
+    "width": 2208,
+    "height": 1242,
+    "sizes": {
+      "800": {
+        "file": "equipment-fleet-overhead-800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 75706
+      },
+      "1600": {
+        "file": "equipment-fleet-overhead-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 243652
+      }
+    }
+  },
+  "semi-truck": {
+    "source": "IMG_0875.jpeg",
+    "width": 1242,
+    "height": 2208,
+    "sizes": {
+      "800": {
+        "file": "semi-truck-800.webp",
+        "width": 675,
+        "height": 1200,
+        "bytes": 125216
+      },
+      "1600": {
+        "file": "semi-truck-1600.webp",
+        "width": 1242,
+        "height": 2208,
+        "bytes": 293432
+      }
+    }
+  },
+  "semi-truck-yard": {
+    "source": "IMG_2024.jpg",
+    "width": 2142,
+    "height": 2856,
+    "sizes": {
+      "800": {
+        "file": "semi-truck-yard-800.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 109482
+      },
+      "1600": {
+        "file": "semi-truck-yard-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 433016
+      }
+    }
+  },
+  "dump-truck-homesite": {
+    "source": "IMG_0030.jpg",
+    "width": 1282,
+    "height": 925,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-homesite-800.webp",
+        "width": 800,
+        "height": 577,
+        "bytes": 60554
+      },
+      "1600": {
+        "file": "dump-truck-homesite-1600.webp",
+        "width": 1282,
+        "height": 925,
+        "bytes": 111018
+      }
+    }
+  },
+  "dump-truck-loading": {
+    "source": "IMG_0031.jpg",
+    "width": 1282,
+    "height": 1846,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-loading-800.webp",
+        "width": 800,
+        "height": 1152,
+        "bytes": 133668
+      },
+      "1600": {
+        "file": "dump-truck-loading-1600.webp",
+        "width": 1282,
+        "height": 1846,
+        "bytes": 260210
+      }
+    }
+  },
+  "dump-truck-maroon": {
+    "source": "IMG_0033.jpg",
+    "width": 1282,
+    "height": 653,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-maroon-800.webp",
+        "width": 800,
+        "height": 407,
+        "bytes": 39958
+      },
+      "1600": {
+        "file": "dump-truck-maroon-1600.webp",
+        "width": 1282,
+        "height": 653,
+        "bytes": 76194
+      }
+    }
+  },
+  "dump-truck-excavator": {
+    "source": "IMG_0202.jpg",
+    "width": 1282,
+    "height": 2285,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-excavator-800.webp",
+        "width": 673,
+        "height": 1200,
+        "bytes": 178696
+      },
+      "1600": {
+        "file": "dump-truck-excavator-1600.webp",
+        "width": 1282,
+        "height": 2285,
+        "bytes": 447400
+      }
+    }
+  },
+  "dump-truck-gravel-lot": {
+    "source": "IMG_2367.jpg",
+    "width": 1198,
+    "height": 2136,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-gravel-lot-800.webp",
+        "width": 673,
+        "height": 1200,
+        "bytes": 130346
+      },
+      "1600": {
+        "file": "dump-truck-gravel-lot-1600.webp",
+        "width": 1198,
+        "height": 2136,
+        "bytes": 274664
+      }
+    }
+  },
+  "dump-truck-unloading": {
+    "source": "IMG_9491.jpg",
+    "width": 1282,
+    "height": 1323,
+    "sizes": {
+      "800": {
+        "file": "dump-truck-unloading-800.webp",
+        "width": 800,
+        "height": 826,
+        "bytes": 62754
+      },
+      "1600": {
+        "file": "dump-truck-unloading-1600.webp",
+        "width": 1282,
+        "height": 1323,
+        "bytes": 116738
+      }
+    }
+  },
+  "dozer": {
+    "source": "IMG_2158.jpg",
+    "width": 1282,
+    "height": 1798,
+    "sizes": {
+      "800": {
+        "file": "dozer-800.webp",
+        "width": 800,
+        "height": 1122,
+        "bytes": 155208
+      },
+      "1600": {
+        "file": "dozer-1600.webp",
+        "width": 1282,
+        "height": 1798,
+        "bytes": 289668
+      }
+    }
+  },
+  "long-reach-excavator": {
+    "source": "IMG_9422.jpg",
+    "width": 1282,
+    "height": 2261,
+    "sizes": {
+      "800": {
+        "file": "long-reach-excavator-800.webp",
+        "width": 680,
+        "height": 1200,
+        "bytes": 101956
+      },
+      "1600": {
+        "file": "long-reach-excavator-1600.webp",
+        "width": 1282,
+        "height": 2261,
+        "bytes": 255516
+      }
+    }
+  },
+  "plow-truck": {
+    "source": "IMG_2368.jpg",
+    "width": 1198,
+    "height": 1142,
+    "sizes": {
+      "800": {
+        "file": "plow-truck-800.webp",
+        "width": 800,
+        "height": 763,
+        "bytes": 138036
+      },
+      "1600": {
+        "file": "plow-truck-1600.webp",
+        "width": 1198,
+        "height": 1142,
+        "bytes": 281680
+      }
+    }
+  }
+}

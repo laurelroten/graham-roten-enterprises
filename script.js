@@ -117,3 +117,116 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 });
+
+/**
+ * Photo viewer. Any link with data-lightbox opens its image full-size; links
+ * sharing a data-lightbox value form one set you can step through. Without
+ * JavaScript the links still work — they open the large image directly.
+ */
+function setupLightbox() {
+  const links = document.querySelectorAll('a[data-lightbox]');
+  if (!links.length) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.setAttribute('aria-label', 'Photo viewer');
+  dialog.innerHTML =
+    '<figure class="lightbox-figure">' +
+      '<img class="lightbox-img" alt="">' +
+      '<figcaption><span class="lightbox-caption"></span><span class="lightbox-count"></span></figcaption>' +
+    '</figure>' +
+    '<button type="button" class="lightbox-btn lightbox-close" aria-label="Close photo"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+    '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>' +
+    '<button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>';
+  document.body.appendChild(dialog);
+
+  const img = dialog.querySelector('.lightbox-img');
+  const caption = dialog.querySelector('.lightbox-caption');
+  const count = dialog.querySelector('.lightbox-count');
+  const prev = dialog.querySelector('.lightbox-prev');
+  const next = dialog.querySelector('.lightbox-next');
+  let set = [];
+  let index = 0;
+
+  // Only photos currently shown — a filtered-out photo isn't part of the set.
+  const visibleSet = (name) =>
+    Array.from(document.querySelectorAll('a[data-lightbox="' + name + '"]'))
+      .filter((a) => !a.closest('[hidden]'));
+
+  function show(i) {
+    index = (i + set.length) % set.length;
+    const link = set[index];
+    const thumb = link.querySelector('img');
+    img.src = link.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    caption.textContent = link.dataset.caption || '';
+    count.textContent = set.length > 1 ? (index + 1) + ' / ' + set.length : '';
+    prev.hidden = next.hidden = set.length < 2;
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      // Let modified clicks open the image in a new tab as normal.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      set = visibleSet(link.dataset.lightbox);
+      show(set.indexOf(link));
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+
+  // A click on the dark surround (not the photo or a button) closes it.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); show(index - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); }
+  });
+
+  // Swipe on touch screens.
+  let touchX = null;
+  dialog.addEventListener('touchstart', (event) => { touchX = event.touches[0].clientX; }, { passive: true });
+  dialog.addEventListener('touchend', (event) => {
+    if (touchX === null || set.length < 2) return;
+    const dx = event.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+}
+
+/** Job Sites / Equipment filter on the gallery page. */
+function setupWorkFilters() {
+  const buttons = document.querySelectorAll('.work-filter');
+  if (!buttons.length) return;
+  const tiles = Array.from(document.querySelectorAll('.work-grid--all .work-tile'));
+  const count = document.querySelector('.work-count');
+
+  function apply(kind) {
+    let shown = 0;
+    tiles.forEach((tile) => {
+      const on = kind === 'all' || tile.dataset.kind === kind;
+      tile.hidden = !on;
+      if (on) shown++;
+    });
+    buttons.forEach((button) => {
+      const on = button.dataset.filter === kind;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+    if (count) count.textContent = shown + (shown === 1 ? ' photo' : ' photos');
+  }
+
+  buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.filter)));
+  apply('all');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  setupLightbox();
+  setupWorkFilters();
+});

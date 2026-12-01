@@ -1,17 +1,27 @@
 
 :root {
-  --primary-color: #1a1a1a;
-  --secondary-color: #333333;
-  --accent-color: #f8f9fa;
-  --highlight-color: #004aad;
-  --text-color: #333;
-  --text-light: #666;
+  /* Sampled from the business card. Front: slate sky deepening to navy.
+     Back: white ground, misty greys, charcoal type, navy accents. */
+  --navy: #0b3d86;          /* bullets and divider rule */
+  --navy-deep: #0e2341;     /* base of the card front */
+  --slate: #546987;         /* card front sky */
+  --slate-mid: #3f5472;
+  --slate-light: #9fb0c9;   /* accent that reads on navy */
+  --charcoal: #323232;      /* card back headings */
+  --mist: #eeeded;          /* card back far ridge */
+
+  --primary-color: var(--navy-deep);
+  --secondary-color: var(--charcoal);
+  --accent-color: var(--mist);
+  --highlight-color: var(--navy);
+  --text-color: #3a3f47;
+  --text-light: #5b6577;
   --white: #ffffff;
-  --gray-100: #f8f9fa;
-  --gray-200: #e9ecef;
-  --gray-300: #dee2e6;
-  --gray-800: #343a40;
-  --gray-900: #212529;
+  --gray-100: #f2f2f1;
+  --gray-200: #e3e3e3;
+  --gray-300: #cbcacb;
+  --gray-800: #24375a;
+  --gray-900: var(--navy-deep);
   --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
   
@@ -42,13 +52,20 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.015em;
 }
 
+/* "SERVICES" / "CONTACT" on the card: bold, uppercase, wide tracking. */
+h1, h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+
 h1 {
-  font-size: 3rem;
+  font-size: 2.6rem;
   line-height: 1.1;
 }
 
 h2 {
-  font-size: 2.5rem;
+  font-size: 2.1rem;
   line-height: 1.2;
 }
 
@@ -139,7 +156,7 @@ h5, h6 {
   background: var(--highlight-color) !important;
   color: var(--white) !important;
   padding: 0.75rem 1.5rem;
-  border-radius: 5px;
+  border-radius: 2px;
   font-family: var(--font-heading);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -148,7 +165,7 @@ h5, h6 {
 }
 
 .cta-button:hover {
-  background: #003d8f !important;
+  background: var(--navy-deep) !important;
 }
 
 .menu-toggle {
@@ -161,9 +178,17 @@ h5, h6 {
 }
 
 .hero {
-  background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(255, 107, 53, 0.7)), 
-              url('images/470173373_1058480426291606_251035608076363021_n.jpg') center/cover no-repeat;
-  min-height: 90vh;
+  /* Card front. The middle layer blends in "color" mode, so the photo keeps
+     its light and shade but takes the card's slate hue; the top layer then
+     deepens it toward the navy the ridges settle into. */
+  background:
+    linear-gradient(180deg, rgba(14, 35, 65, 0.30) 0%, rgba(14, 35, 65, 0.50) 60%, rgba(14, 35, 65, 0.80) 100%),
+    linear-gradient(180deg, var(--slate), var(--slate-mid)),
+    url('images/work/valley-grading-dozer-1600.webp') center 35% / cover no-repeat;
+  background-blend-mode: normal, color, normal;
+  background-color: var(--slate-mid);
+  min-height: 92vh;
+  padding: 4rem 0 clamp(90px, 13vw, 210px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,11 +199,21 @@ h5, h6 {
 
 .hero-overlay {
   position: absolute;
-  top: 0;
+  inset: 0;
+  /* a soft lift behind the lockup so white type holds on the brightest sky */
+  background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(14, 35, 65, 0.28), transparent 70%);
+}
+
+/* The card's misty ridgelines, rising from the hero into the navy stats band. */
+.hero::after {
+  content: "";
+  position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  bottom: -1px;
+  height: clamp(80px, 12vw, 200px);
+  background: url('images/ridges-hero.svg') center bottom / cover no-repeat;
+  pointer-events: none;
 }
 
 .hero-content {
@@ -190,10 +225,11 @@ h5, h6 {
 
 .hero-content h1,
 .hero-content h2 {
-  font-size: 3.5rem;
+  font-size: 2.35rem;
   font-weight: 700;
   margin-bottom: 1rem;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .hero-subtitle {
@@ -202,11 +238,15 @@ h5, h6 {
   font-weight: 400;
 }
 
+/* The card's tagline: small, white, uppercase, widely tracked. */
 .hero-quote {
-  font-size: 1.2rem;
-  font-style: italic;
-  margin-bottom: 2.5rem;
-  opacity: 0.9;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 2.25rem;
+  opacity: 0.92;
+  text-wrap: balance;
 }
 
 .hero-buttons {
@@ -219,7 +259,7 @@ h5, h6 {
 .btn {
   display: inline-block;
   padding: 1rem 2rem;
-  border-radius: 5px;
+  border-radius: 2px;
   text-decoration: none;
   font-family: var(--font-heading);
   font-weight: 700;
@@ -230,14 +270,14 @@ h5, h6 {
 }
 
 .btn-primary {
-  background: var(--primary-color);
+  background: var(--navy);
   color: var(--white);
-  border: 2px solid var(--primary-color);
+  border: 2px solid var(--navy);
 }
 
 .btn-primary:hover {
-  background: var(--secondary-color);
-  border-color: var(--secondary-color);
+  background: var(--navy-deep);
+  border-color: var(--navy-deep);
   transform: translateY(-2px);
 }
 
@@ -272,13 +312,16 @@ h5, h6 {
 .stat-number {
   font-size: 3rem;
   font-weight: 700;
-  color: var(--highlight-color);
+  color: var(--white);
   margin-bottom: 0.5rem;
 }
 
 .stat-label {
-  font-size: 1.1rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate-light);
 }
 
 .section-header {
@@ -287,10 +330,19 @@ h5, h6 {
 }
 
 .section-header h2 {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--secondary-color);
+}
+
+.section-header h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: var(--navy);
+  margin: 1rem auto 0;
 }
 
 .section-header p {
@@ -298,6 +350,7 @@ h5, h6 {
   color: var(--text-light);
   max-width: 600px;
   margin: 0 auto;
+  text-wrap: balance;
 }
 
 .services-section {
@@ -314,7 +367,7 @@ h5, h6 {
 .service-card {
   background: var(--white);
   padding: 2.5rem;
-  border-radius: 10px;
+  border-radius: 4px;
   text-align: center;
   box-shadow: var(--shadow);
   transition: all 0.3s ease;
@@ -332,7 +385,7 @@ h5, h6 {
   width: 80px;
   height: 80px;
   background: var(--white);
-  border-radius: 10px;
+  border-radius: 4px;
   margin-bottom: 1.5rem;
   border: 3px solid var(--primary-color);
   transition: all 0.3s ease;
@@ -366,7 +419,7 @@ h5, h6 {
   color: var(--white);
   text-decoration: none;
   padding: 0.75rem 1.5rem;
-  border-radius: 5px;
+  border-radius: 2px;
   font-weight: 600;
   transition: all 0.3s ease;
   width: 100%;
@@ -382,9 +435,16 @@ h5, h6 {
 
 /* Service Detail Pages */
 .service-hero {
-  background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(255, 107, 53, 0.7)), 
-              url('images/470173373_1058480426291606_251035608076363021_n.jpg') center/cover no-repeat;
+  /* Same tint as the home hero. Each page sets --hero-image to a photo of
+     that kind of work; the default covers any page without one. */
+  background:
+    linear-gradient(180deg, rgba(14, 35, 65, 0.35), rgba(14, 35, 65, 0.65)),
+    linear-gradient(180deg, var(--slate), var(--slate-mid)),
+    var(--hero-image, url('images/work/valley-grading-dozer-1600.webp')) center / cover no-repeat;
+  background-blend-mode: normal, color, normal;
+  background-color: var(--slate-mid);
   min-height: 60vh;
+  padding: 3rem 0 clamp(70px, 10vw, 170px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -395,11 +455,19 @@ h5, h6 {
 
 .service-hero-overlay {
   position: absolute;
-  top: 0;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(14, 35, 65, 0.25), transparent 70%);
+}
+
+.service-hero::after {
+  content: "";
+  position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  bottom: -1px;
+  height: clamp(60px, 9vw, 150px);
+  background: url('images/ridges-light.svg') center bottom / cover no-repeat;
+  pointer-events: none;
 }
 
 .service-hero-content {
@@ -412,10 +480,10 @@ h5, h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 120px;
+  width: 104px;
+  height: 104px;
   background: var(--white);
-  border-radius: 15px;
+  border-radius: 4px;
   margin-bottom: 2rem;
   border: 4px solid var(--primary-color);
 }
@@ -426,7 +494,7 @@ h5, h6 {
 }
 
 .service-hero h1 {
-  font-size: 3rem;
+  font-size: 2.4rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
@@ -483,19 +551,21 @@ h5, h6 {
   border-bottom: none;
 }
 
+/* The card's navy square bullet. */
 .service-features li::before {
-  content: '✓';
+  content: "";
   position: absolute;
-  left: 0;
-  color: var(--highlight-color);
-  font-weight: bold;
-  font-size: 1.2rem;
+  left: 0.2rem;
+  top: 1.2rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--navy);
 }
 
 .service-sidebar {
   background: var(--gray-100);
   padding: 2.5rem;
-  border-radius: 15px;
+  border-radius: 4px;
   height: fit-content;
 }
 
@@ -512,7 +582,7 @@ h5, h6 {
 .customer-testimonial blockquote {
   background: var(--white);
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 4px;
   border-left: 4px solid var(--highlight-color);
   margin: 0 0 1rem 0;
   font-style: italic;
@@ -537,7 +607,7 @@ h5, h6 {
   text-align: center;
   background: var(--white);
   padding: 1.5rem 1rem;
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .service-stats .stat-number {
@@ -594,7 +664,7 @@ h5, h6 {
   width: 100%;
   height: 250px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 4px;
   box-shadow: var(--shadow);
   transition: transform 0.3s ease;
 }
@@ -646,14 +716,21 @@ h5, h6 {
 }
 
 .feature i {
-  color: var(--highlight-color);
-  font-size: 1.2rem;
+  display: none;
+}
+
+.feature::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--navy);
 }
 
 .about-image img {
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 4px;
   box-shadow: var(--shadow-lg);
 }
 
@@ -671,6 +748,11 @@ h5, h6 {
   color: var(--gray-300);
 }
 
+/* The navy rule disappears on the navy band. */
+.equipment-section .section-header h2::after {
+  background: var(--slate-light);
+}
+
 .equipment-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -679,7 +761,7 @@ h5, h6 {
 
 .equipment-item {
   position: relative;
-  border-radius: 10px;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   transition: transform 0.3s ease;
@@ -729,7 +811,7 @@ h5, h6 {
 
 .projects-section {
   padding: 6rem 0;
-  background: var(--gray-100);
+  background: var(--white);
 }
 
 .projects-grid {
@@ -740,7 +822,7 @@ h5, h6 {
 
 .project-item {
   position: relative;
-  border-radius: 10px;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: all 0.3s ease;
@@ -791,7 +873,7 @@ h5, h6 {
   width: 50px;
   height: 50px;
   background: var(--primary-color);
-  border-radius: 8px;
+  border-radius: 3px;
   flex-shrink: 0;
 }
 
@@ -830,8 +912,8 @@ h5, h6 {
   justify-content: center;
   width: 50px;
   height: 50px;
-  background: var(--primary-color);
-  border-radius: 8px;
+  background: var(--navy);
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
@@ -840,10 +922,14 @@ h5, h6 {
   font-size: 1.2rem;
 }
 
+/* "OFFICE PHONE" / "EMAIL" on the card: bold, uppercase, tracked. */
 .contact-details h4 {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--secondary-color);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--charcoal);
 }
 
 .contact-details p,
@@ -859,7 +945,7 @@ h5, h6 {
 .contact-form {
   background: var(--white);
   padding: 2.5rem;
-  border-radius: 10px;
+  border-radius: 4px;
   box-shadow: var(--shadow);
 }
 
@@ -872,7 +958,7 @@ h5, h6 {
   width: 100%;
   padding: 1rem;
   border: 2px solid var(--gray-300);
-  border-radius: 5px;
+  border-radius: 2px;
   font-size: 1rem;
   transition: border-color 0.3s ease;
 }
@@ -885,9 +971,25 @@ h5, h6 {
 }
 
 .footer {
-  background: var(--gray-900);
+  background: var(--navy-deep);
   color: var(--white);
   padding: 3rem 0 2rem;
+  position: relative;
+  margin-top: clamp(70px, 10vw, 170px);
+}
+
+/* Card back stepping into card front: grey mist down to the footer's navy. */
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(70px, 10vw, 170px);
+  /* The sky behind the ridges matches the light grey sections that end each
+     page, so the hand-off into the footer has no seam. */
+  background: url('images/ridges-footer.svg') center bottom / cover no-repeat, var(--gray-100);
+  pointer-events: none;
 }
 
 .footer-content {
@@ -926,9 +1028,14 @@ h5, h6 {
   margin: 0;
 }
 
+/* "LICENSES & CERTIFICATIONS" on the card. */
 .footer-links h4 {
   margin-bottom: 1rem;
   color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .footer-links ul {
@@ -946,11 +1053,11 @@ h5, h6 {
 }
 
 .footer-links a:hover {
-  color: var(--highlight-color);
+  color: var(--white);
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--gray-800);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 2rem;
   text-align: center;
   color: var(--gray-300);
@@ -1033,7 +1140,7 @@ h5, h6 {
 
   .hero-content h1,
   .hero-content h2 {
-    font-size: 2.5rem;
+    font-size: 1.7rem;
   }
 
   .hero-subtitle {
@@ -1078,7 +1185,7 @@ h5, h6 {
   }
 
   .service-hero h1 {
-    font-size: 2.2rem;
+    font-size: 1.7rem;
   }
 
   .service-hero p {
@@ -1116,14 +1223,14 @@ h5, h6 {
   }
 
   .section-header h2 {
-    font-size: 2rem;
+    font-size: 1.55rem;
   }
 }
 
 @media (max-width: 480px) {
   .hero-content h1,
   .hero-content h2 {
-    font-size: 2rem;
+    font-size: 1.45rem;
   }
 
   .stats-grid {
@@ -1204,7 +1311,7 @@ h5, h6 {
 .form-status {
   margin: 1rem 0 0;
   padding: 0.75rem 1rem;
-  border-radius: 5px;
+  border-radius: 2px;
   font-size: 0.95rem;
 }
 
@@ -1304,7 +1411,7 @@ textarea:focus-visible,
 }
 
 .site-notice-text i {
-  color: var(--highlight-color);
+  color: var(--slate-light);
   margin-right: 0.45rem;
 }
 
@@ -1356,4 +1463,356 @@ textarea:focus-visible,
 @media (max-width: 768px) {
   .notice-full { display: none; }
   .notice-brief { display: inline; }
+}
+
+/* =============================================================================
+   Card aesthetic: logo lockup, photo grids, gallery page, photo viewer
+   ========================================================================== */
+
+/* ---- Hero lockup: the card front's mark with "Enterprises" in script ---- */
+.hero-lockup {
+  --lockup: clamp(140px, 19vw, 215px);
+  position: relative;
+  width: var(--lockup);
+  margin: 0 auto calc(var(--lockup) * 0.32);
+}
+
+.hero-lockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.hero-lockup-script {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 56%;
+  font-family: "Allison", "Brush Script MT", cursive;
+  font-size: calc(var(--lockup) * 0.5);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--white);
+  text-align: center;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* ---- Photo grids ---- */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+.work-grid--featured,
+.work-grid--fleet {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.work-tile {
+  margin: 0;
+  min-width: 0;
+}
+
+.work-tile[hidden] {
+  display: none;
+}
+
+.work-tile-link {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--gray-200);
+  border-radius: 2px;
+}
+
+.work-tile-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.work-tile-link:hover img,
+.work-tile-link:focus-visible img {
+  transform: scale(1.04);
+}
+
+.work-tile figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+.work-tile-caption {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+/* Service tag: the card's square bullet in miniature. */
+.work-tile-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.work-tile-tag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  background: currentColor;
+}
+
+.work-tile-tag:hover {
+  color: var(--navy-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The fleet sits on the navy band. */
+.equipment-section .work-tile-link {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.equipment-section .work-tile-caption {
+  color: var(--white);
+}
+
+.equipment-section .work-tile-tag {
+  color: var(--slate-light);
+}
+
+.equipment-section .work-tile-tag:hover {
+  color: var(--white);
+}
+
+.section-more {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* ---- Gallery page ---- */
+.work-gallery {
+  padding: 4rem 0 5rem;
+  background: var(--white);
+}
+
+.work-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.work-filter {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.4rem;
+  border: 2px solid var(--navy);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.work-filter:hover {
+  background: rgba(11, 61, 134, 0.08);
+}
+
+.work-filter.is-active {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.work-count {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.88rem;
+  margin-bottom: 2.25rem;
+}
+
+.work-cta {
+  text-align: center;
+}
+
+.work-cta p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin: -1.5rem 0 2rem;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ---- Photo viewer ---- */
+.lightbox {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  background: rgba(9, 22, 42, 0.97);
+  color: var(--white);
+}
+
+.lightbox::backdrop {
+  background: rgba(9, 22, 42, 0.9);
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 92vw;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: min(92vw, 1600px);
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.lightbox-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.lightbox-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--slate-light);
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-btn[hidden] {
+  display: none;
+}
+
+.lightbox-close { top: 1rem; right: 1rem; }
+.lightbox-prev  { left: 1rem;  top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+.lightbox :focus-visible {
+  outline-color: var(--white);
+}
+
+/* Lock page scroll while the viewer is open. Derived from the dialog's own
+   state rather than a class set in JS: current Chrome doesn't fire the
+   dialog's close event when it's closed from a button inside it, which left a
+   JS-managed lock stuck on and the page unable to scroll. */
+:root:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .work-grid--featured,
+  .work-grid--fleet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .work-grid,
+  .work-grid--featured,
+  .work-grid--fleet {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Side arrows would cover the photo on a phone; move them to the bottom. */
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+
+  .lightbox-prev { left: calc(50% - 56px); }
+  .lightbox-next { right: calc(50% - 56px); }
+
+  .lightbox-img {
+    max-height: 68vh;
+  }
+}
+
+/* Service galleries: three across, so a row is always full (see render-galleries). */
+.work-grid--service {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1100px) {
+  .work-grid--service { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .work-grid--service { grid-template-columns: 1fr; }
 }

@@ -28,12 +28,13 @@ Hey Graham — stuff I need from you for the website:
 - License numbers in the footer still current
 - Do you have a Google Business Profile?
 
-**Payments** — setting this up, need from you:
-- Stripe account (I'll send the signup link) — bank account and EIN/SSN go in on your end, I never see them
+**Payments** — Square works, need from you:
+- Add me to the Square account as a team member with developer access (bank info stays yours, I never see it)
+- Which Square location to run website payments through
 - What people pay for: deposits, full invoices, or set prices per service
 - Deposit amount or percentage, if you take them
-- Whether you pass the card fee (about 3%) on to the customer
-- Legal business name, address and EIN as they appear on your bank account
+- Whether you pass the card fee on to the customer (3.3% + 30c, or 2.9% if you're on a paid Square plan)
+- Want bank transfer as an option on big invoices? Square charges 1% instead, capped at $10 — worth it on a $4,000 job
 
 **One decision**
 - Want the contact form turned on? ($5/mo, or a free workaround)

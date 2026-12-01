@@ -57,6 +57,8 @@ count=0
 for page in *.html; do
   # 404.html is handled separately below; it is the catch-all, not a real page.
   [ "$page" = "404.html" ] && continue
+  # Search-engine proof files are not pages.
+  case "$page" in google*.html) continue ;; esac
 
   if [ "$page" = "index.html" ]; then
     emit "index.html" "$SITE/"
