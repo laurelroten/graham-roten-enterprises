@@ -1,72 +1,527 @@
 {
   "_about": "Classification of the job and equipment photos. scripts/process-photos.mjs reads this, writes web-ready images to images/work/, and scripts/render-galleries.mjs places them on the site. kind: job | equipment. status (jobs only): completed | in-progress. service: the service page the photo belongs to. crop: 'screenshot' trims the black bars and iOS home indicator from phone screenshots. rotate: degrees clockwise, for photos stored sideways. exclude: kept out of the site, with the reason.",
   "photos": [
-    { "file": "IMG_6380.jpg",  "id": "boulder-retaining-wall",      "kind": "job", "status": "completed",   "service": "residential",          "caption": "Boulder retaining wall and gravel drive", "alt": "Finished boulder retaining wall beside a gravel driveway and wooden steps", "featured": 1 },
-    { "file": "IMG_8463.jpg",  "id": "valley-grading-dozer",        "kind": "job", "status": "in-progress", "service": "grading",              "caption": "Grading in the valley", "alt": "Dozer grading a wide field under a dramatic sky with mountains behind", "featured": 2, "hero": true, "trim": { "left": 0.09, "top": 0.04 } },
-    { "file": "IMG_6521.jpg",  "id": "valley-foundation-excavation","kind": "job", "status": "in-progress", "service": "excavating",           "caption": "Foundation excavation", "alt": "Crew and mini excavator digging foundation footings in a green mountain valley", "featured": 3 },
-    { "file": "IMG_1502.jpg",  "id": "wooded-gravel-drive",         "kind": "job", "status": "completed",   "service": "gravel-stone",         "caption": "New gravel driveway", "alt": "Freshly laid gravel driveway running through hardwood forest", "featured": 4 },
-    { "file": "IMG_8399.jpg",  "id": "stormwater-chambers",         "kind": "job", "status": "in-progress", "service": "commercial-site-work", "caption": "Underground stormwater system", "alt": "Rows of yellow underground stormwater chambers being installed on a commercial site", "featured": 5 },
-    { "file": "IMG_7483.jpeg", "id": "septic-drain-field",          "kind": "job", "status": "in-progress", "service": "septic",               "caption": "Septic drain field", "alt": "Corrugated septic drain field lines laid in trenches", "featured": 6 },
-    { "file": "IMG_1435.jpg",  "id": "mountain-slope-stabilized",   "kind": "job", "status": "completed",   "service": "grading",              "caption": "Slope stabilized after a road cut", "alt": "Steep mountainside access road with the cut slope covered in erosion-control matting", "featured": 7 },
-    { "file": "IMG_1552.jpg",  "id": "cleared-building-pad",        "kind": "job", "status": "completed",   "service": "land-clearing",        "caption": "Building pad cleared and graded", "alt": "Large cleared and graded building pad surrounded by woods, with an excavator", "featured": 8 },
-    { "file": "IMG_1514.jpg",  "id": "footings-complete",           "kind": "job", "status": "completed",   "service": "residential",          "caption": "Foundation footings poured", "alt": "Freshly poured concrete foundation footings outlining a building", "featured": 9 },
-
-    { "file": "IMG_8459.jpg",  "id": "grading-field-autumn",        "kind": "job", "status": "in-progress", "service": "grading",              "caption": "Grading in the fall", "alt": "Dozer grading a field beside an autumn tree with rolling hills behind" },
-    { "file": "IMG_7673.jpg",  "id": "homesite-final-grading",      "kind": "job", "status": "in-progress", "service": "site-preparation",     "caption": "Final grading on a homesite", "alt": "Graded homesite with a dozer and a mountain home in the distance" },
-    { "file": "IMG_1411.jpg",  "id": "mountain-access-road-cut",    "kind": "job", "status": "in-progress", "service": "excavating",           "caption": "Cutting a mountainside access road", "alt": "Excavator cutting an access road into a steep wooded mountainside" },
-    { "file": "IMG_0352.jpg",  "id": "culvert-crossing",            "kind": "job", "status": "completed",   "service": "grading",              "caption": "Culvert crossing installed", "alt": "Twin culvert pipes set under a graded crossing with stone headwalls" },
-    { "file": "IMG_2070.jpeg", "id": "site-grading-trucks",         "kind": "job", "status": "in-progress", "service": "grading",              "caption": "Site grading underway", "alt": "Dump truck and excavator on a freshly graded hillside site" },
-    { "file": "IMG_9472.jpg",  "id": "home-foundation-excavation",  "kind": "job", "status": "in-progress", "service": "residential",          "caption": "Excavating around a home", "alt": "Mini excavator digging along the foundation of a stone and wood home" },
-    { "file": "IMG_0204.jpg",  "id": "wooded-lot-clearing",         "kind": "job", "status": "in-progress", "service": "land-clearing",        "caption": "Clearing a wooded lot", "alt": "Excavator and mini excavator clearing a lot in dense green woods" },
-    { "file": "IMG_7433.jpg",  "id": "cleared-lot",                 "kind": "job", "status": "completed",   "service": "land-clearing",        "caption": "Lot cleared and ready", "alt": "Cleared hillside lot with stacked logs at the edge of the woods" },
-    { "file": "IMG_0356.jpg",  "id": "farm-gravel-drive",           "kind": "job", "status": "completed",   "service": "gravel-stone",         "caption": "Gravel drive and parking area", "alt": "Wide finished gravel drive and parking area in front of a farmhouse and barn" },
-    { "file": "IMG_1501.jpg",  "id": "wooded-gravel-drive-curve",   "kind": "job", "status": "completed",   "service": "gravel-stone",         "caption": "Gravel driveway through the woods", "alt": "Gravel driveway curving through bare winter woods" },
-    { "file": "IMG_6382.jpeg", "id": "boulder-wall-steps",          "kind": "job", "status": "completed",   "service": "residential",          "caption": "Boulder wall with steps", "alt": "Boulder retaining wall framing a gravel pad beside wooden steps" },
-    { "file": "IMG_6340.jpg",  "id": "boulder-wall-construction",   "kind": "job", "status": "in-progress", "service": "residential",          "caption": "Setting a boulder wall", "alt": "Excavator setting large boulders into a retaining wall" },
-    { "file": "IMG_7652.jpg",  "id": "new-home-backfill",           "kind": "job", "status": "in-progress", "service": "residential",          "caption": "Backfill and boulder work at a new home", "alt": "Excavator bucket backfilling beside a new white home with a boulder wall" },
-    { "file": "IMG_7573.jpeg", "id": "mountain-home-site-work",     "kind": "job", "status": "in-progress", "service": "residential",          "caption": "Site work at a mountain home", "alt": "Mini excavator working beneath the deck of a new mountain home" },
-    { "file": "IMG_1513.jpg",  "id": "footing-pour",                "kind": "job", "status": "in-progress", "service": "site-preparation",     "caption": "Pouring footings", "alt": "Concrete truck pouring foundation footings" },
-    { "file": "IMG_9512.jpg",  "id": "slab-footing-complete",       "kind": "job", "status": "completed",   "service": "residential",          "caption": "Footing poured beside a home", "alt": "Newly poured concrete footing alongside a house" },
-    { "file": "IMG_8350.jpg",  "id": "commercial-site-excavation",  "kind": "job", "status": "in-progress", "service": "commercial-site-work", "caption": "Commercial site excavation", "alt": "Excavator and dump truck working beside a multi-story commercial building" },
-    { "file": "IMG_8403.jpg",  "id": "stormwater-chambers-wide",    "kind": "job", "status": "in-progress", "service": "commercial-site-work", "caption": "Stormwater system install", "alt": "Wide view of stormwater chambers being installed next to a commercial building" },
-    { "file": "IMG_8410.jpg",  "id": "commercial-excavation-liner", "kind": "job", "status": "in-progress", "service": "commercial-site-work", "caption": "Lined excavation on a commercial site", "alt": "Deep excavation lined with black geotextile beside a commercial building" },
-    { "file": "IMG_8419.jpg",  "id": "commercial-site-excavators",  "kind": "job", "status": "in-progress", "service": "commercial-site-work", "caption": "Excavators on a commercial job", "alt": "Several excavators working in a large commercial excavation" },
-    { "file": "IMG_9461.jpeg",  "id": "commercial-pad-graded",       "kind": "job", "status": "completed",   "service": "commercial-site-work", "caption": "Building pad graded", "alt": "Freshly graded pad in front of a new metal building, seen from the dozer seat" },
-
-    { "file": "IMG_1284.jpg",  "id": "equipment-fleet-row",         "kind": "equipment", "service": "equipment-services",  "caption": "The fleet, lined up", "alt": "Excavators, loaders and a dozer lined up on a graded site", "featured": 1 },
-    { "file": "IMG_0418.jpeg", "id": "dump-truck-blue",             "kind": "equipment", "service": "heavy-hauling",       "caption": "Dump truck", "alt": "Blue and white multi-axle dump truck parked on a paved road", "featured": 2 },
-    { "file": "IMG_0653.jpeg", "id": "excavator-loading-truck",     "kind": "equipment", "service": "heavy-hauling",       "caption": "Loading out", "alt": "Excavator loading a blue dump truck on a dirt site", "featured": 3 },
-    { "file": "IMG_9896.jpeg", "id": "lowboy-excavator-haul",       "kind": "equipment", "service": "equipment-transport", "caption": "Excavator on the lowboy", "alt": "Semi truck hauling an excavator on a lowboy trailer", "featured": 4 },
-    { "file": "IMG_0771.jpeg", "id": "semi-truck-shop",             "kind": "equipment", "service": "equipment-services",  "caption": "In the shop", "alt": "Semi truck parked inside a large metal shop building", "featured": 5 },
-    { "file": "IMG_9463.jpeg", "id": "dump-trucks-pair",            "kind": "equipment", "service": "heavy-hauling",       "caption": "Two trucks ready to roll", "alt": "Two dump trucks parked on a gravel lot below green hills", "featured": 6 },
-    { "file": "IMG_0108.jpeg", "id": "lowboy-excavator-transport",  "kind": "equipment", "service": "equipment-transport", "caption": "Mobilizing an excavator", "alt": "Semi truck pulling an excavator on a lowboy along a mountain road" },
-    { "file": "IMG_1930.jpg",  "id": "lowboy-screener-transport",   "kind": "equipment", "service": "equipment-transport", "caption": "Hauling a screening plant", "alt": "Semi truck hauling a green screening plant on a lowboy trailer" },
-    { "file": "IMG_1267.jpeg", "id": "excavator-fleet-lineup",      "kind": "equipment", "service": "equipment-services",  "caption": "Excavators on standby", "alt": "Row of excavators parked side by side on a graded site", "rotate": 270 },
-    { "file": "IMG_1283.jpeg", "id": "equipment-fleet-overhead",    "kind": "equipment", "service": "equipment-services",  "caption": "The yard from above", "alt": "Overhead view of a long row of heavy equipment beside a gravel road", "rotate": 270 },
-    { "file": "IMG_0875.jpeg", "id": "semi-truck",                  "kind": "equipment", "service": "equipment-transport", "caption": "Ready for the next haul", "alt": "Semi truck parked on a gravel lot with hills behind" },
-    { "file": "IMG_2024.jpg",  "id": "semi-truck-yard",             "kind": "equipment", "service": "equipment-transport", "caption": "Semi truck", "alt": "Semi truck parked in a sunny equipment yard" },
-    { "file": "IMG_0030.jpg",  "id": "dump-truck-homesite",         "kind": "equipment", "service": "heavy-hauling",       "caption": "Delivering to a homesite", "alt": "Blue dump truck on a dirt pad beside a home", "crop": "screenshot" },
-    { "file": "IMG_0031.jpg",  "id": "dump-truck-loading",          "kind": "equipment", "service": "heavy-hauling",       "caption": "Loading the truck", "alt": "Excavator loading a blue dump truck on a job site", "crop": "screenshot" },
-    { "file": "IMG_0033.jpg",  "id": "dump-truck-maroon",           "kind": "equipment", "service": "heavy-hauling",       "caption": "Dump truck", "alt": "Maroon dump truck parked on grass", "crop": "screenshot" },
-    { "file": "IMG_0202.jpg",  "id": "dump-truck-excavator",        "kind": "equipment", "service": "heavy-hauling",       "caption": "Excavator and dump truck", "alt": "Excavator loading a dump truck beside a house", "crop": "screenshot" },
-    { "file": "IMG_2367.jpg",  "id": "dump-truck-gravel-lot",       "kind": "equipment", "service": "heavy-hauling",       "caption": "Dump truck", "alt": "Dump truck parked on a gravel lot below a green hillside", "crop": "screenshot" },
-    { "file": "IMG_9491.jpg",  "id": "dump-truck-unloading",        "kind": "equipment", "service": "heavy-hauling",       "caption": "Dumping a load", "alt": "Dump truck raising its bed to unload", "crop": "screenshot" },
-    { "file": "IMG_2158.jpg",  "id": "dozer",                       "kind": "equipment", "service": "grading",             "caption": "Dozer", "alt": "Dozer parked on freshly graded dirt", "crop": "screenshot" },
-    { "file": "IMG_9422.jpg",  "id": "long-reach-excavator",        "kind": "equipment", "service": "excavating",          "caption": "Long-reach excavator", "alt": "Long-reach excavator working beside a road behind traffic cones", "crop": "screenshot" },
-    { "file": "IMG_2368.jpg",  "id": "plow-truck",                  "kind": "equipment", "service": "heavy-hauling",       "caption": "Plow truck in winter", "alt": "Dump truck fitted with a snow plow on a snowy road", "crop": "screenshot" },
-
-    { "file": "IMG_6381.jpg",  "exclude": "near-identical to IMG_6380" },
-    { "file": "IMG_6522.jpg",  "exclude": "near-identical to IMG_6521" },
-    { "file": "IMG_7437.jpg",  "exclude": "near-identical to IMG_7433" },
-    { "file": "IMG_1503.jpg",  "exclude": "same driveway as IMG_1501 and IMG_1502" },
-    { "file": "IMG_1505.jpg",  "exclude": "same driveway as IMG_1501 and IMG_1502" },
-    { "file": "IMG_1508.jpg",  "exclude": "same driveway as IMG_1501 and IMG_1502" },
-    { "file": "IMG_0201.jpg",  "exclude": "same moment as IMG_0202, shot at a steep tilt" },
-    { "file": "IMG_6520.jpg",  "exclude": "tilted about 40 degrees; IMG_6521 shows the same job level" },
-    { "file": "IMG_1439.jpg",  "exclude": "tilted about 45 degrees and hard to read" },
-    { "file": "IMG_1451.jpeg", "exclude": "taken through the windshield with the side mirror in frame" },
-    { "file": "IMG_2118.jpeg", "exclude": "trucks too far away to make out" },
-    { "file": "IMG_8406.jpg",  "exclude": "cab dashboard and window glare cover much of the frame" },
-    { "file": "IMG_8416.jpg",  "exclude": "canopy overhang fills the top third of the frame" }
+    {
+      "file": "IMG_6380.jpg",
+      "id": "boulder-retaining-wall",
+      "kind": "job",
+      "status": "completed",
+      "service": "excavating",
+      "caption": "Boulder retaining wall and gravel drive",
+      "alt": "Finished boulder retaining wall beside a gravel driveway and wooden steps",
+      "featured": 1
+    },
+    {
+      "file": "IMG_8463.jpg",
+      "id": "valley-grading-dozer",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "grading",
+      "caption": "Grading in the valley",
+      "alt": "Dozer grading a wide field under a dramatic sky with mountains behind",
+      "featured": 2,
+      "hero": true,
+      "trim": {
+        "left": 0.09,
+        "top": 0.04
+      }
+    },
+    {
+      "file": "IMG_6521.jpg",
+      "id": "valley-foundation-excavation",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Foundation excavation",
+      "alt": "Crew and mini excavator digging foundation footings in a green mountain valley",
+      "featured": 3,
+      "heroFor": "excavating"
+    },
+    {
+      "file": "IMG_1502.jpg",
+      "id": "wooded-gravel-drive",
+      "kind": "job",
+      "status": "completed",
+      "service": "gravel-stone",
+      "caption": "New gravel driveway",
+      "alt": "Freshly laid gravel driveway running through hardwood forest",
+      "featured": 4
+    },
+    {
+      "file": "IMG_8399.jpg",
+      "id": "stormwater-chambers",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "commercial-site-work",
+      "caption": "Underground stormwater system",
+      "alt": "Rows of yellow underground stormwater chambers being installed on a commercial site",
+      "featured": 5
+    },
+    {
+      "file": "IMG_7483.jpeg",
+      "id": "septic-drain-field",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Septic drain field",
+      "alt": "Corrugated septic drain field lines laid in trenches",
+      "featured": 6
+    },
+    {
+      "file": "IMG_1435.jpg",
+      "id": "mountain-slope-stabilized",
+      "kind": "job",
+      "status": "completed",
+      "service": "grading",
+      "caption": "Slope stabilized after a road cut",
+      "alt": "Steep mountainside access road with the cut slope covered in erosion-control matting",
+      "featured": 7
+    },
+    {
+      "file": "IMG_1552.jpg",
+      "id": "cleared-building-pad",
+      "kind": "job",
+      "status": "completed",
+      "service": "land-clearing",
+      "caption": "Building pad cleared and graded",
+      "alt": "Large cleared and graded building pad surrounded by woods, with an excavator",
+      "featured": 8
+    },
+    {
+      "file": "IMG_1514.jpg",
+      "id": "footings-complete",
+      "kind": "job",
+      "status": "completed",
+      "service": "excavating",
+      "caption": "Foundation footings poured",
+      "alt": "Freshly poured concrete foundation footings outlining a building",
+      "featured": 9
+    },
+    {
+      "file": "IMG_8459.jpg",
+      "id": "grading-field-autumn",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "grading",
+      "caption": "Grading in the fall",
+      "alt": "Dozer grading a field beside an autumn tree with rolling hills behind"
+    },
+    {
+      "file": "IMG_7673.jpg",
+      "id": "homesite-final-grading",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "grading",
+      "caption": "Final grading on a homesite",
+      "alt": "Graded homesite with a dozer and a mountain home in the distance"
+    },
+    {
+      "file": "IMG_1411.jpg",
+      "id": "mountain-access-road-cut",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Cutting a mountainside access road",
+      "alt": "Excavator cutting an access road into a steep wooded mountainside"
+    },
+    {
+      "file": "IMG_0352.jpg",
+      "id": "culvert-crossing",
+      "kind": "job",
+      "status": "completed",
+      "service": "grading",
+      "caption": "Culvert crossing installed",
+      "alt": "Twin culvert pipes set under a graded crossing with stone headwalls"
+    },
+    {
+      "file": "IMG_2070.jpeg",
+      "id": "site-grading-trucks",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "grading",
+      "caption": "Site grading underway",
+      "alt": "Dump truck and excavator on a freshly graded hillside site"
+    },
+    {
+      "file": "IMG_9472.jpg",
+      "id": "home-foundation-excavation",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Excavating around a home",
+      "alt": "Mini excavator digging along the foundation of a stone and wood home"
+    },
+    {
+      "file": "IMG_0204.jpg",
+      "id": "wooded-lot-clearing",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "land-clearing",
+      "caption": "Clearing a wooded lot",
+      "alt": "Excavator and mini excavator clearing a lot in dense green woods"
+    },
+    {
+      "file": "IMG_7433.jpg",
+      "id": "cleared-lot",
+      "kind": "job",
+      "status": "completed",
+      "service": "land-clearing",
+      "caption": "Lot cleared and ready",
+      "alt": "Cleared hillside lot with stacked logs at the edge of the woods"
+    },
+    {
+      "file": "IMG_0356.jpg",
+      "id": "farm-gravel-drive",
+      "kind": "job",
+      "status": "completed",
+      "service": "gravel-stone",
+      "caption": "Gravel drive and parking area",
+      "alt": "Wide finished gravel drive and parking area in front of a farmhouse and barn"
+    },
+    {
+      "file": "IMG_1501.jpg",
+      "id": "wooded-gravel-drive-curve",
+      "kind": "job",
+      "status": "completed",
+      "service": "gravel-stone",
+      "caption": "Gravel driveway through the woods",
+      "alt": "Gravel driveway curving through bare winter woods"
+    },
+    {
+      "file": "IMG_6382.jpeg",
+      "id": "boulder-wall-steps",
+      "kind": "job",
+      "status": "completed",
+      "service": "excavating",
+      "caption": "Boulder wall with steps",
+      "alt": "Boulder retaining wall framing a gravel pad beside wooden steps"
+    },
+    {
+      "file": "IMG_6340.jpg",
+      "id": "boulder-wall-construction",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Setting a boulder wall",
+      "alt": "Excavator setting large boulders into a retaining wall"
+    },
+    {
+      "file": "IMG_7652.jpg",
+      "id": "new-home-backfill",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Backfill and boulder work at a new home",
+      "alt": "Excavator bucket backfilling beside a new white home with a boulder wall"
+    },
+    {
+      "file": "IMG_7573.jpeg",
+      "id": "mountain-home-site-work",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Site work at a mountain home",
+      "alt": "Mini excavator working beneath the deck of a new mountain home"
+    },
+    {
+      "file": "IMG_1513.jpg",
+      "id": "footing-pour",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "excavating",
+      "caption": "Pouring footings",
+      "alt": "Concrete truck pouring foundation footings"
+    },
+    {
+      "file": "IMG_9512.jpg",
+      "id": "slab-footing-complete",
+      "kind": "job",
+      "status": "completed",
+      "service": "excavating",
+      "caption": "Footing poured beside a home",
+      "alt": "Newly poured concrete footing alongside a house"
+    },
+    {
+      "file": "IMG_8350.jpg",
+      "id": "commercial-site-excavation",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "commercial-site-work",
+      "caption": "Commercial site excavation",
+      "alt": "Excavator and dump truck working beside a multi-story commercial building"
+    },
+    {
+      "file": "IMG_8403.jpg",
+      "id": "stormwater-chambers-wide",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "commercial-site-work",
+      "caption": "Stormwater system install",
+      "alt": "Wide view of stormwater chambers being installed next to a commercial building"
+    },
+    {
+      "file": "IMG_8410.jpg",
+      "id": "commercial-excavation-liner",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "commercial-site-work",
+      "caption": "Lined excavation on a commercial site",
+      "alt": "Deep excavation lined with black geotextile beside a commercial building"
+    },
+    {
+      "file": "IMG_8419.jpg",
+      "id": "commercial-site-excavators",
+      "kind": "job",
+      "status": "in-progress",
+      "service": "commercial-site-work",
+      "caption": "Excavators on a commercial job",
+      "alt": "Several excavators working in a large commercial excavation"
+    },
+    {
+      "file": "IMG_9461.jpeg",
+      "id": "commercial-pad-graded",
+      "kind": "job",
+      "status": "completed",
+      "service": "commercial-site-work",
+      "caption": "Building pad graded",
+      "alt": "Freshly graded pad in front of a new metal building, seen from the dozer seat"
+    },
+    {
+      "file": "IMG_1284.jpg",
+      "id": "equipment-fleet-row",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "The fleet, lined up",
+      "alt": "Excavators, loaders and a dozer lined up on a graded site",
+      "featured": 1
+    },
+    {
+      "file": "IMG_0418.jpeg",
+      "id": "dump-truck-blue",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Dump truck",
+      "alt": "Blue and white multi-axle dump truck parked on a paved road",
+      "featured": 2
+    },
+    {
+      "file": "IMG_0653.jpeg",
+      "id": "excavator-loading-truck",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Loading out",
+      "alt": "Excavator loading a blue dump truck on a dirt site",
+      "featured": 3
+    },
+    {
+      "file": "IMG_9896.jpeg",
+      "id": "lowboy-excavator-haul",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "Excavator on the lowboy",
+      "alt": "Semi truck hauling an excavator on a lowboy trailer",
+      "featured": 4,
+      "heroFor": "equipment-transport"
+    },
+    {
+      "file": "IMG_0771.jpeg",
+      "id": "semi-truck-shop",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "In the shop",
+      "alt": "Semi truck parked inside a large metal shop building",
+      "featured": 5
+    },
+    {
+      "file": "IMG_9463.jpeg",
+      "id": "dump-trucks-pair",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Two trucks ready to roll",
+      "alt": "Two dump trucks parked on a gravel lot below green hills",
+      "featured": 6
+    },
+    {
+      "file": "IMG_0108.jpeg",
+      "id": "lowboy-excavator-transport",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "Mobilizing an excavator",
+      "alt": "Semi truck pulling an excavator on a lowboy along a mountain road"
+    },
+    {
+      "file": "IMG_1930.jpg",
+      "id": "lowboy-screener-transport",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "Hauling a screening plant",
+      "alt": "Semi truck hauling a green screening plant on a lowboy trailer"
+    },
+    {
+      "file": "IMG_1267.jpeg",
+      "id": "excavator-fleet-lineup",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "Excavators on standby",
+      "alt": "Row of excavators parked side by side on a graded site",
+      "rotate": 270
+    },
+    {
+      "file": "IMG_1283.jpeg",
+      "id": "equipment-fleet-overhead",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "The yard from above",
+      "alt": "Overhead view of a long row of heavy equipment beside a gravel road",
+      "rotate": 270
+    },
+    {
+      "file": "IMG_0875.jpeg",
+      "id": "semi-truck",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "Ready for the next haul",
+      "alt": "Semi truck parked on a gravel lot with hills behind"
+    },
+    {
+      "file": "IMG_2024.jpg",
+      "id": "semi-truck-yard",
+      "kind": "equipment",
+      "service": "equipment-transport",
+      "caption": "Semi truck",
+      "alt": "Semi truck parked in a sunny equipment yard"
+    },
+    {
+      "file": "IMG_0030.jpg",
+      "id": "dump-truck-homesite",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Delivering to a homesite",
+      "alt": "Blue dump truck on a dirt pad beside a home",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_0031.jpg",
+      "id": "dump-truck-loading",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Loading the truck",
+      "alt": "Excavator loading a blue dump truck on a job site",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_0033.jpg",
+      "id": "dump-truck-maroon",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Dump truck",
+      "alt": "Maroon dump truck parked on grass",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_0202.jpg",
+      "id": "dump-truck-excavator",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Excavator and dump truck",
+      "alt": "Excavator loading a dump truck beside a house",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_2367.jpg",
+      "id": "dump-truck-gravel-lot",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Dump truck",
+      "alt": "Dump truck parked on a gravel lot below a green hillside",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_9491.jpg",
+      "id": "dump-truck-unloading",
+      "kind": "equipment",
+      "service": "gravel-stone",
+      "caption": "Dumping a load",
+      "alt": "Dump truck raising its bed to unload",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_2158.jpg",
+      "id": "dozer",
+      "kind": "equipment",
+      "service": "grading",
+      "caption": "Dozer",
+      "alt": "Dozer parked on freshly graded dirt",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_9422.jpg",
+      "id": "long-reach-excavator",
+      "kind": "equipment",
+      "service": "excavating",
+      "caption": "Long-reach excavator",
+      "alt": "Long-reach excavator working beside a road behind traffic cones",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_2368.jpg",
+      "id": "plow-truck",
+      "kind": "equipment",
+      "caption": "Plow truck in winter",
+      "alt": "Dump truck fitted with a snow plow on a snowy road",
+      "crop": "screenshot"
+    },
+    {
+      "file": "IMG_6381.jpg",
+      "exclude": "near-identical to IMG_6380"
+    },
+    {
+      "file": "IMG_6522.jpg",
+      "exclude": "near-identical to IMG_6521"
+    },
+    {
+      "file": "IMG_7437.jpg",
+      "exclude": "near-identical to IMG_7433"
+    },
+    {
+      "file": "IMG_1503.jpg",
+      "exclude": "same driveway as IMG_1501 and IMG_1502"
+    },
+    {
+      "file": "IMG_1505.jpg",
+      "exclude": "same driveway as IMG_1501 and IMG_1502"
+    },
+    {
+      "file": "IMG_1508.jpg",
+      "exclude": "same driveway as IMG_1501 and IMG_1502"
+    },
+    {
+      "file": "IMG_0201.jpg",
+      "exclude": "same moment as IMG_0202, shot at a steep tilt"
+    },
+    {
+      "file": "IMG_6520.jpg",
+      "exclude": "tilted about 40 degrees; IMG_6521 shows the same job level"
+    },
+    {
+      "file": "IMG_1439.jpg",
+      "exclude": "tilted about 45 degrees and hard to read"
+    },
+    {
+      "file": "IMG_1451.jpeg",
+      "exclude": "taken through the windshield with the side mirror in frame"
+    },
+    {
+      "file": "IMG_2118.jpeg",
+      "exclude": "trucks too far away to make out"
+    },
+    {
+      "file": "IMG_8406.jpg",
+      "exclude": "cab dashboard and window glare cover much of the frame"
+    },
+    {
+      "file": "IMG_8416.jpg",
+      "exclude": "canopy overhang fills the top third of the frame"
+    }
   ]
 }

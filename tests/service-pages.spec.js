@@ -7,14 +7,7 @@ const servicePages = [
   { url: 'excavating.html', title: 'Excavating', heading: 'Excavating' },
   { url: 'land-clearing.html', title: 'Land Clearing', heading: 'Land Clearing' },
   { url: 'gravel-stone.html', title: 'Material & Aggregate Delivery', heading: 'Material & Aggregate Delivery' },
-  { url: 'equipment-transport.html', title: 'Heavy Equipment Mobilization', heading: 'Heavy Equipment Mobilization' },
-  // Pages not on his services list (kept for now)
-  { url: 'heavy-hauling.html', title: 'Heavy Hauling Services', heading: 'Heavy Hauling Services' },
-  { url: 'site-preparation.html', title: 'Site Preparation Services', heading: 'Site Preparation Services' },
-  { url: 'residential.html', title: 'Residential Services', heading: 'Residential Services' },
-  { url: 'septic.html', title: 'Septic Services', heading: 'Septic Services' },
-  { url: 'welding.html', title: 'Welding & Fabrication Services', heading: 'Welding & Fabrication' },
-  { url: 'equipment-services.html', title: 'Equipment Services', heading: 'Equipment Services' }
+  { url: 'equipment-transport.html', title: 'Heavy Equipment Mobilization', heading: 'Heavy Equipment Mobilization' }
 ];
 
 test.describe('Service Pages Tests', () => {

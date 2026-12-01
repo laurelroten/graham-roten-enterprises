@@ -19,6 +19,9 @@ rm -f dist/images/work/manifest.json
 # without them the sitemap and favicon 404 even though they exist in the repo.
 cp sitemap.xml robots.txt favicon.ico dist/
 
+# Cloudflare reads this for permanent redirects from retired pages.
+cp _redirects dist/
+
 # Search-engine ownership proofs, if present. Each must stay reachable at the
 # site root or the verification silently lapses later.
 for proof in google*.html BingSiteAuth.xml; do

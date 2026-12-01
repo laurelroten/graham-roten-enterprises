@@ -1,0 +1,16 @@
+# Pages retired in December 2026: not on GR's list of services. Each sends
+# visitors (and search engines, via 301) to the closest page that is.
+# scripts/build-redirect.sh reads this file too, so the old GitHub Pages copy
+# of these pages points straight at the same destinations.
+/heavy-hauling /#hauling 301
+/heavy-hauling.html /#hauling 301
+/residential / 301
+/residential.html / 301
+/septic /excavating 301
+/septic.html /excavating 301
+/site-preparation /grading 301
+/site-preparation.html /grading 301
+/welding / 301
+/welding.html / 301
+/equipment-services / 301
+/equipment-services.html / 301

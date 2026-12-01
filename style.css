@@ -1882,3 +1882,9 @@ textarea:focus-visible,
 .service-card .service-learn-more {
   margin-top: auto;
 }
+
+/* As a flex column the card no longer centres inline content via
+   text-align, so the icon has to be centred explicitly. */
+.service-card .service-icon {
+  align-self: center;
+}

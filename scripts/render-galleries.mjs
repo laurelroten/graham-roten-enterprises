@@ -34,30 +34,22 @@ if (missing.length) {
   process.exit(1);
 }
 
+// GR's six services — the only pages photos are tagged with or placed on.
 const LABEL = {
-  "heavy-hauling": "Heavy Hauling",
-  "gravel-stone": "Materials",
-  "site-preparation": "Site Preparation",
-  "residential": "Residential",
-  "equipment-transport": "Mobilization",
-  "septic": "Septic",
-  "welding": "Welding",
-  "equipment-services": "Equipment",
-  "excavating": "Excavating",
-  "grading": "Grading",
-  "land-clearing": "Land Clearing",
   "commercial-site-work": "Commercial",
+  "grading": "Grading",
+  "excavating": "Excavating",
+  "land-clearing": "Land Clearing",
+  "gravel-stone": "Materials",
+  "equipment-transport": "Mobilization",
 };
 
 // When a service has few photos of its own, borrow from closely related work.
+// When a service has few photos of its own, borrow from closely related work.
 const RELATED = {
-  "site-preparation": ["grading", "land-clearing", "excavating"],
-  "septic": ["excavating", "site-preparation"],
-  "excavating": ["site-preparation", "grading"],
-  "land-clearing": ["site-preparation", "grading"],
-  "gravel-stone": ["heavy-hauling"],
-  "equipment-transport": ["heavy-hauling"],
-  "equipment-services": ["equipment-transport", "heavy-hauling"],
+  "excavating": ["grading"],
+  "land-clearing": ["grading"],
+  "grading": ["excavating"],
 };
 // Service galleries are three across, so show full rows: 3 or 6.
 const ROW = 3, SERVICE_MAX = 6;
@@ -154,7 +146,8 @@ for (const service of Object.keys(LABEL)) {
   // Hero: this service's own work first — a relevant photo cropped to a strip
   // beats a well-proportioned photo of different work. Landscape breaks ties.
   const ownJobs = own.filter((p) => p.kind === "job");
-  const hero = ownJobs.find(isLandscape) || ownJobs[0] || own.find(isLandscape) || own[0] || list.find(isLandscape) || list[0];
+  const hero = own.find((p) => p.heroFor === service) ||
+    ownJobs.find(isLandscape) || ownJobs[0] || own.find(isLandscape) || own[0] || list.find(isLandscape) || list[0];
   const full = path.join(ROOT, file);
   let s = fs.readFileSync(full, "utf8");
   s = s.replace(/<section class="service-hero"[^>]*>/, `<section class="service-hero" style="--hero-image: url('${src(hero.id, 1600)}')">`);

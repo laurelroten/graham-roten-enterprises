@@ -47,13 +47,18 @@ npm run test:report
 - **index.html** - Main homepage with all primary content sections
 - **style.css** - All styles using CSS custom properties for theming
 - **script.js** - JavaScript for navigation, forms, and Stripe payment integration
-- **Service Pages** - Individual HTML pages for each service (heavy-hauling.html, gravel-stone.html, etc.)
+- **Service Pages** - One page per service on GR's own list, in his order:
+  commercial-site-work, grading, excavating, land-clearing, gravel-stone
+  ("Material & Aggregate Delivery"), equipment-transport ("Heavy Equipment
+  Mobilization"). Filenames predate the current names; they are kept so
+  existing links and search results hold
+- **work.html** - Every job and equipment photo, filterable
 
 ### Site Structure
 The website follows a single-page application pattern with the main page containing:
 - Hero section with company branding
 - Statistics showcase (years experience, loads delivered, etc.)
-- Services grid (8 different services)
+- Services grid (his six services) and a Hauling section (dump truck and road tractor hauling)
 - Equipment showcase with image galleries
 - Projects gallery showing recent work
 - About section with company information
@@ -130,6 +135,14 @@ Job and equipment photos run through a small pipeline. To add or change photos:
    Safe to re-run; it only rewrites content between markers.
 
 Do not hand-edit HTML between `<!-- gallery:... -->` markers; it is regenerated.
+
+## Retired pages
+
+heavy-hauling, residential, septic, site-preparation, welding and
+equipment-services were removed in December 2026 because they are not on GR's
+list of services. `_redirects` (read by Cloudflare) sends each with a 301 to
+the closest page that is, and `scripts/build-redirect.sh` points the old GitHub
+Pages copies at the same destinations. Only list services GR has confirmed.
 
 ## Development Guidelines
 

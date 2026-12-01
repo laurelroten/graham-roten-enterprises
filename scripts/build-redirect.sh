@@ -70,6 +70,18 @@ for page in *.html; do
   count=$((count + 1))
 done
 
+# Retired pages no longer exist as files, so the loop above can't see them.
+# Send each straight to the same destination the live site uses (_redirects),
+# rather than to the live site's own redirect — one hop instead of two.
+while read -r from to code; do
+  case "$from" in ""|\#*) continue ;; esac
+  case "$from" in *.html) ;; *) continue ;; esac
+  page="${from#/}"
+  [ -e "$OUT/$page" ] && continue
+  emit "$page" "$SITE$to"
+  count=$((count + 1))
+done < _redirects
+
 # Catch-all for any old path not covered above. GitHub serves this with a 404
 # status, so it exists for people rather than for search engines.
 emit "404.html" "$SITE/"
