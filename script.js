@@ -226,7 +226,14 @@ function setupWorkFilters() {
   apply('all');
 }
 
+// Wired here rather than with onclick="" attributes: the payment page sends a
+// Content Security Policy (Square requires one), and a strict policy blocks
+// inline handlers — the menu would silently stop working there.
 document.addEventListener('DOMContentLoaded', function () {
+  const toggle = document.querySelector('.menu-toggle');
+  if (toggle) toggle.addEventListener('click', toggleMenu);
+  const close = document.querySelector('.site-notice-close');
+  if (close) close.addEventListener('click', dismissNotice);
   setupLightbox();
   setupWorkFilters();
 });

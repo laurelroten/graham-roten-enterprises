@@ -33,3 +33,6 @@ dist/
 
 # Redirect site published to the old GitHub Pages address
 redirect-site/
+
+# Local secrets for wrangler dev (Square, Turnstile)
+.dev.vars

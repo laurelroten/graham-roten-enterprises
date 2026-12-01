@@ -22,7 +22,19 @@
   // CONTACT_TO must match the verified destination address above.
   "vars": {
     "SEND_DOMAIN": "grenterprisesllc.com",
-    "CONTACT_TO": "grahamroten@gmail.com"
+    "CONTACT_TO": "grahamroten@gmail.com",
+
+    // Bill payments (src/payments.js). Public values only — the Square access
+    // token and Turnstile secret are Worker secrets, never written here:
+    //   npx wrangler secret put SQUARE_ACCESS_TOKEN
+    //   npx wrangler secret put TURNSTILE_SECRET
+    // With any of these empty, /pay shows "call us" instead of the form.
+    "SQUARE_ENVIRONMENT": "sandbox",
+    "SQUARE_APPLICATION_ID": "",
+    "SQUARE_LOCATION_ID": "",
+    "TURNSTILE_SITE_KEY": "",
+    "PAY_MIN_DOLLARS": "1",
+    "PAY_MAX_DOLLARS": "100000"
   },
 
   // Custom domains. Cloudflare creates and manages the DNS records for these

@@ -51,6 +51,15 @@ test.describe('Homepage Tests', () => {
     expect(parsed.openingHoursSpecification[0].opens).toBe('07:00');
   });
 
+  test('mobile menu opens and reports its state', async ({ page }) => {
+    const toggle = page.locator('.menu-toggle');
+    test.skip(!(await toggle.isVisible()), 'menu button only shows on narrow screens');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#nav')).toHaveClass(/active/);
+  });
+
   test('should have working navigation menu', async ({ page }) => {
     const viewport = page.viewportSize();
     const isMobile = viewport.width <= 768;

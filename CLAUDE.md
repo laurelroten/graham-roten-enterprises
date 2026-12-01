@@ -144,6 +144,30 @@ list of services. `_redirects` (read by Cloudflare) sends each with a 301 to
 the closest page that is, and `scripts/build-redirect.sh` points the old GitHub
 Pages copies at the same destinations. Only list services GR has confirmed.
 
+## Bill payments (Square)
+
+`pay.html` takes card payments for bills; it is not linked from the nav yet.
+
+- Browser: `pay.js` loads Square's Web Payments SDK, which draws the card
+  field in a Square-hosted frame and returns a one-time token. Card numbers
+  never reach this site
+- Server: `src/payments.js` (`POST /api/pay`) validates the amount, invoice,
+  name and email, checks Cloudflare Turnstile if configured, then charges the
+  token through Square's Payments API with the secret access token
+- `GET /api/pay/config` gives the page Square's public IDs. With any setting
+  missing, `ready` is false and the page shows "call us" instead of a form
+- Settings are `vars` in `wrangler.jsonc` (public). Secrets are set with
+  `npx wrangler secret put SQUARE_ACCESS_TOKEN` and `TURNSTILE_SECRET`; for
+  local testing they go in `.dev.vars`, which is gitignored. Never commit them
+- `SQUARE_ENVIRONMENT` is `sandbox` (test cards, no real money) or
+  `production`. The access token must come from the same environment
+- `_headers` sends the Content Security Policy Square requires, on `/pay`
+  only. It lists both sandbox and production hosts. A strict CSP blocks
+  inline handlers, which is why no page uses `onclick=""`
+- If Square's reply never arrives, the customer is told to check for a
+  receipt before retrying — the card may already have been charged
+- `SQUARE_API_BASE` exists only to point the charge at a local mock in tests
+
 ## Development Guidelines
 
 ### File Organization
