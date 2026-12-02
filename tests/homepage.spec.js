@@ -86,9 +86,9 @@ test.describe('Homepage Tests', () => {
   test('should display hero section correctly', async ({ page }) => {
     // Check hero content
     await expect(page.locator('.hero-content h1')).toContainText('Construction Services & Materials Delivery');
-    await expect(page.locator('.hero-subtitle')).toContainText('Comprehensive site services');
+    await expect(page.locator('.hero-subtitle')).toContainText('unlimited general contractor');
     // The business card's own tagline.
-    await expect(page.locator('.hero-quote')).toContainText('estimate on any job');
+    await expect(page.locator('.hero-quote')).toContainText('Estimates on any job');
     await expect(page.locator('img.hero-lockup')).toHaveAttribute('alt', 'GR Enterprises');
     
     // Check hero buttons
