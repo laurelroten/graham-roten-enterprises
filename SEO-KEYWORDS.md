@@ -43,6 +43,8 @@ the Google Business Profile, not the website (see "Off the site" below).
    contractor" (secondary: Grading contractor, Land clearing, Trucking
    company, Gravel supplier), service area = the places above, hours Mon–Fri
    7–5, same phone number, website link, photos from `images/work/`.
+   Address: 5509 US Hwy 421 South, Boone, NC, written exactly as on the
+   site.
 2. **Real reviews** on that profile. Ask recent customers. The site's
    placeholder reviews were removed; only real, named ones go back.
 3. **Same name, phone and town everywhere**: Bing Places, Apple Business
