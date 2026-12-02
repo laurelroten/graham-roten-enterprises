@@ -1,10 +1,15 @@
 /**
- * Contact form handler.
+ * Canonical-address redirects, search-engine proofs and the contact form.
  *
- * Static assets are served by Cloudflare before this Worker runs, so the only
- * request that reaches here is the form POST. The form also works without
- * JavaScript: a plain form submit gets an HTML response instead of JSON.
+ * Every page request reaches this Worker first (see run_worker_first in
+ * wrangler.jsonc; only /images/* skips it). It sends http:// and www. to
+ * https://grenterprisesllc.com with a 301, so search engines see one copy of
+ * the site, then hands everything except the form POST back to asset
+ * handling. The form also works without JavaScript: a plain form submit gets
+ * an HTML response instead of JSON.
  */
+
+const CANONICAL_HOST = "grenterprisesllc.com";
 
 const MAX = { name: 120, email: 200, phone: 40, subject: 200, message: 5000 };
 
@@ -62,6 +67,17 @@ function reply(request, status, message) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // One address for the whole site. The workers.dev fallback is left alone.
+    if (
+      url.hostname === `www.${CANONICAL_HOST}` ||
+      (url.hostname === CANONICAL_HOST && url.protocol === "http:")
+    ) {
+      url.protocol = "https:";
+      url.hostname = CANONICAL_HOST;
+      url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
 
     // Search-engine ownership proofs must answer 200 at their exact .html
     // path. Asset html_handling redirects any .html URL to its clean form, and

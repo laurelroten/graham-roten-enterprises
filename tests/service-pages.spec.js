@@ -6,7 +6,7 @@ const servicePages = [
   { url: 'grading.html', title: 'Grading', heading: 'Grading' },
   { url: 'excavating.html', title: 'Excavating', heading: 'Excavating' },
   { url: 'land-clearing.html', title: 'Land Clearing', heading: 'Land Clearing' },
-  { url: 'gravel-stone.html', title: 'Gravel, Topsoil & Fill Dirt Delivery', heading: 'Material & Aggregate Delivery' },
+  { url: 'gravel-stone.html', title: 'Gravel, Topsoil & Fill Dirt Delivery', heading: 'Gravel, Topsoil & Fill Dirt Delivery' },
   { url: 'equipment-transport.html', title: 'Heavy Equipment Mobilization', heading: 'Heavy Equipment Mobilization' }
 ];
 
@@ -34,10 +34,10 @@ test.describe('Service Pages Tests', () => {
         await expect(page.locator('.company-name')).toContainText('GR Enterprises');
         
         // Check navigation links back to main site
-        await expect(page.locator('nav a[href="index.html"]')).toContainText('Home');
-        await expect(page.locator('nav a[href="index.html#services"]')).toContainText('Services');
-        await expect(page.locator('nav a[href="index.html#about"]')).toContainText('About');
-        await expect(page.locator('nav a[href="index.html#contact"]:not(.cta-button)')).toContainText('Contact');
+        await expect(page.locator('nav a[href="/"]')).toContainText('Home');
+        await expect(page.locator('nav a[href="/#services"]')).toContainText('Services');
+        await expect(page.locator('nav a[href="/#about"]')).toContainText('About');
+        await expect(page.locator('nav a[href="/#contact"]:not(.cta-button)')).toContainText('Contact');
         
         // Check CTA button
         await expect(page.locator('.cta-button')).toContainText('Get Quote');
@@ -65,7 +65,7 @@ test.describe('Service Pages Tests', () => {
         await expect(page.locator('.service-main p').first()).toBeVisible();
         
         // Check features list
-        await expect(page.locator('.service-features')).toBeVisible();
+        await expect(page.locator('.service-features').first()).toBeVisible();
         const features = page.locator('.service-features li');
         await expect(features.first()).toBeVisible();
         
@@ -93,7 +93,7 @@ test.describe('Service Pages Tests', () => {
         
         // Check CTA
         await expect(page.locator('.service-cta .btn')).toContainText('Get Quote');
-        await expect(page.locator('.service-cta .btn')).toHaveAttribute('href', 'index.html#contact');
+        await expect(page.locator('.service-cta .btn')).toHaveAttribute('href', '/#contact');
       });
 
       test('should display service gallery', async ({ page }) => {
@@ -116,7 +116,7 @@ test.describe('Service Pages Tests', () => {
         await expect(page.locator('.footer-info h3')).toContainText('GR Enterprises');
         
         // Check footer links
-        await expect(page.locator('.footer-links ul li a[href="index.html"]')).toContainText('Home');
+        await expect(page.locator('.footer-links ul li a[href="/"]')).toContainText('Home');
         await expect(page.locator('.footer-bottom')).toContainText('2026 GR Enterprises');
       });
 
@@ -141,10 +141,10 @@ test.describe('Service Pages Tests', () => {
     
     // Scope to the service card: the Recent Projects tile links to the same
     // page, which would otherwise trip strict mode.
-    await page.click('.service-card a[href="commercial-site-work.html"]');
+    await page.click('.service-card a[href="/commercial-site-work"]');
 
     // Check we're on the Heavy Hauling page
-    await expect(page).toHaveURL(/commercial-site-work\.html/);
+    await expect(page).toHaveURL(/commercial-site-work/);
     await expect(page.locator('.service-hero h1')).toContainText('Commercial Site Work');
 
     // Below 768px the nav collapses behind the hamburger, so it has to be
@@ -153,7 +153,7 @@ test.describe('Service Pages Tests', () => {
     if (await toggle.isVisible()) {
       await toggle.click();
     }
-    await page.click('nav a[href="index.html"]');
+    await page.click('nav a[href="/"]');
     
     // Check we're back on homepage
     await expect(page.locator('.hero-content h1')).toContainText('Construction Services & Materials Delivery');

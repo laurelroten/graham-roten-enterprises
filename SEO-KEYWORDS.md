@@ -58,3 +58,9 @@ the Google Business Profile, not the website (see "Off the site" below).
 - "Lowboy": not confirmed for the detach trailer, so it is not used.
 - Towns: West Jefferson, Ashe County and Wilkes County added. Ask before
   adding any other town (Wilkesboro, Newland, Lenoir, ...).
+
+## Waiting on GR
+
+- Which aggregates he hauls by name (#57 stone, crusher run / ABC, rip rap,
+  washed stone, ...) and any minimum load. People search those names; add
+  them to "What We Deliver" on `/gravel-stone` once confirmed.

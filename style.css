@@ -570,6 +570,21 @@ h5, h6 {
   margin-bottom: 1.5rem;
 }
 
+/* Questions in a "Common Questions" list. */
+.service-main h4 {
+  color: var(--secondary-color);
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.service-main p + h4 {
+  margin-top: 0.5rem;
+}
+
+.service-main p a {
+  color: var(--navy);
+}
+
 .service-features {
   list-style: none;
   padding: 0;

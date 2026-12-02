@@ -67,7 +67,7 @@ function tile(p, group, { sizes, tag = true }) {
   const small = manifest[p.id].sizes[800];
   const label = LABEL[p.service];
   const tagHtml = tag && label
-    ? ` <a class="work-tile-tag" href="${p.service}.html">${esc(label)}</a>`
+    ? ` <a class="work-tile-tag" href="/${p.service}">${esc(label)}</a>`
     : "";
   return `<figure class="work-tile" data-kind="${p.kind}">
           <a class="work-tile-link" href="${src(p.id, 1600)}" data-lightbox="${group}" data-caption="${esc(p.caption)}">

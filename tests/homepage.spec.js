@@ -126,9 +126,9 @@ test.describe('Homepage Tests', () => {
   test('should have working service card links', async ({ page }) => {
     // Scope to the service card. A bare href selector also matches the
     // Recent Projects tile pointing at the same page, which trips strict mode.
-    const link = page.locator('.service-card a[href="commercial-site-work.html"]');
+    const link = page.locator('.service-card a[href="/commercial-site-work"]');
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', 'commercial-site-work.html');
+    await expect(link).toHaveAttribute('href', '/commercial-site-work');
   });
 
   test('should list his hauling and business hours', async ({ page }) => {
@@ -158,7 +158,7 @@ test.describe('Homepage Tests', () => {
 
     // The nine featured job photos, and a way through to the full gallery.
     await expect(page.locator('.projects-section .work-tile')).toHaveCount(9);
-    await expect(page.locator('.projects-section a[href="work.html"]')).toBeVisible();
+    await expect(page.locator('.projects-section a[href="/work"]')).toBeVisible();
   });
 
   test('should open a photo in the viewer and close it again', async ({ page }) => {

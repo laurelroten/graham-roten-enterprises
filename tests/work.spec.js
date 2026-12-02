@@ -49,6 +49,6 @@ test.describe('Our Work gallery', () => {
 
   test('is reachable from the main navigation', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('nav a[href="work.html"]')).toHaveCount(1);
+    await expect(page.locator('nav a[href="/work"]')).toHaveCount(1);
   });
 });

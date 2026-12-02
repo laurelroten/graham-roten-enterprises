@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-// Every page except the 404, which uses root-absolute clean URLs that only
-// resolve on Cloudflare, not on the local test server.
+// Every page except the 404. Links are root-absolute clean URLs (/grading);
+// scripts/serve.py resolves them locally the way Cloudflare does.
 const pages = fs.readdirSync(path.join(__dirname, '..'))
   .filter((f) => f.endsWith('.html') && f !== '404.html' && !f.startsWith('google'));
 
@@ -19,7 +19,7 @@ test.describe('Links', () => {
         if (/^(https?:|mailto:|tel:|#|data:)/.test(target)) continue;
         const local = target.split('#')[0].split('?')[0];
         if (!local) continue;
-        if (!checked.has(local)) checked.set(local, (await request.get('/' + local)).status());
+        if (!checked.has(local)) checked.set(local, (await request.get(local.startsWith('/') ? local : '/' + local)).status());
         if (checked.get(local) !== 200) broken.push(`${file} -> ${target} (${checked.get(local)})`);
       }
     }

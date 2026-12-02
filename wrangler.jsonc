@@ -8,8 +8,8 @@
   // settle, and for checking a deploy without touching the live domain.
   "workers_dev": true,
 
-  // Contact form handler. Static assets are matched and served first; only
-  // /api/contact falls through to this Worker.
+  // Redirects to the canonical address, ownership proofs and the contact
+  // form. See run_worker_first below for which requests reach it.
   "main": "src/index.js",
 
   // The address the notification email is sent to. It must be a verified
@@ -45,13 +45,13 @@
     // redirects to the clean one.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // Search-engine ownership proofs must answer 200 at their exact .html
-    // path, but html_handling above redirects .html to the clean form before
-    // the Worker ever runs. Routing just these paths to the Worker first lets
-    // it serve the file as-is. Everything else keeps asset-first serving.
-    // /api/* must be listed too: once this is an array, paths outside it are
-    // handled by assets alone and never reach the Worker, which silently broke
-    // the contact endpoint.
-    "run_worker_first": ["/api/*", "/google*"]
+    // The Worker runs first for everything except images, so it can 301
+    // http:// and www. to https://grenterprisesllc.com, serve the search
+    // engine ownership proofs at their exact .html path (html_handling would
+    // otherwise redirect them), and handle /api/contact. Images skip it to
+    // keep them on free, asset-only serving; they are never linked by an
+    // http:// or www. address. If this list is narrowed, keep /api/* and
+    // /google* in it, or the form and the proofs break.
+    "run_worker_first": ["/*", "!/images/*"]
   }
 }

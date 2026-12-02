@@ -16,8 +16,9 @@ npm run serve
 # Alternative Node.js server
 npm run serve:node
 
-# Or manually with Python
-python -m http.server 8080
+# Or manually with Python. Use this, not `python -m http.server`: pages link
+# to clean URLs (/grading), which only this helper resolves locally
+python3 scripts/serve.py 8080
 
 # Or with Node.js serve package
 npx serve -s . -l 8080
