@@ -184,7 +184,7 @@ h5, h6 {
   background:
     linear-gradient(180deg, rgba(14, 35, 65, 0.30) 0%, rgba(14, 35, 65, 0.50) 60%, rgba(14, 35, 65, 0.80) 100%),
     linear-gradient(180deg, var(--slate), var(--slate-mid)),
-    url('images/work/valley-grading-dozer-1600.webp') center 35% / cover no-repeat;
+    url('images/work/hero-excavator-lineup-1600.webp') center 55% / cover no-repeat;
   background-blend-mode: normal, color, normal;
   background-color: var(--slate-mid);
   min-height: 92vh;

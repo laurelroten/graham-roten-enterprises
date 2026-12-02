@@ -133,7 +133,7 @@ test.describe('Homepage Tests', () => {
 
   test('should list his hauling and business hours', async ({ page }) => {
     await expect(page.locator('#hauling h2')).toContainText('Hauling');
-    await expect(page.locator('#hauling')).toContainText('50,000 tons');
+    await expect(page.locator('#hauling')).toContainText('75,000 tons');
     await expect(page.locator('.hauling-col')).toHaveCount(2);
     await expect(page.locator('.hauling-col').first().locator('li')).toHaveCount(6);
     await expect(page.locator('.hauling-col').last().locator('li')).toHaveCount(5);
