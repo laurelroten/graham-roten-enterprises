@@ -18,14 +18,19 @@ Things worth doing, not yet done. Roughly in value order.
 
 ## SEO
 
-- **LocalBusiness structured data (JSON-LD).** Highest-value item left. Drives
-  Google's local results and map pack for searches like "hauling Boone NC".
-  Should carry the phone number, service area, and the licence numbers already
-  in the footer. The site currently has zero `application/ld+json` blocks.
-- **`sitemap.xml`.** Does not exist (404). Cheap; helps crawlers find all 13
-  pages, several of which are only linked from the services grid.
-- **`favicon.ico`.** Returns 404. The PNG icons are declared and work in
-  browsers, but some crawlers probe `/favicon.ico` directly.
+On-page work (titles, descriptions, structured data, service area, footer
+links) is done; `SEO-KEYWORDS.md` has the keyword map. What is left is off
+the site and needs GR:
+
+- **Google Business Profile.** The biggest lever for "near me" and map-pack
+  searches. Claim it, set the categories and service area in
+  `SEO-KEYWORDS.md`, and ask customers for reviews there.
+- **Real customer reviews.** The invented ones were removed from the service
+  pages in December 2026. Real, named ones can go back in the sidebar
+  (`.customer-testimonial` styles are kept); never put reviews in structured
+  data unless they are real.
+- **More towns.** Add any further towns GR confirms to `areaServed` and the
+  Service Areas paragraphs.
 
 ## Performance
 

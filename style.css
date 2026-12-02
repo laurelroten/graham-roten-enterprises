@@ -232,6 +232,35 @@ h5, h6 {
   text-wrap: balance;
 }
 
+/* The place line under the hero heading: part of the h1 for search, but
+   set smaller so the heading still reads as the card's two-line lockup. */
+.hero-h1-place {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  opacity: 0.9;
+}
+
+/* Text for screen readers and search engines only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.footer-place {
+  color: var(--gray-300);
+  margin-bottom: 1rem;
+}
+
 .hero-subtitle {
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
@@ -994,7 +1023,7 @@ h5, h6 {
 
 .footer-content {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 3rem;
   margin-bottom: 2rem;
 }

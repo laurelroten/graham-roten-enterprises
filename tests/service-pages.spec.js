@@ -6,7 +6,7 @@ const servicePages = [
   { url: 'grading.html', title: 'Grading', heading: 'Grading' },
   { url: 'excavating.html', title: 'Excavating', heading: 'Excavating' },
   { url: 'land-clearing.html', title: 'Land Clearing', heading: 'Land Clearing' },
-  { url: 'gravel-stone.html', title: 'Material & Aggregate Delivery', heading: 'Material & Aggregate Delivery' },
+  { url: 'gravel-stone.html', title: 'Gravel, Topsoil & Fill Dirt Delivery', heading: 'Material & Aggregate Delivery' },
   { url: 'equipment-transport.html', title: 'Heavy Equipment Mobilization', heading: 'Heavy Equipment Mobilization' }
 ];
 
@@ -76,15 +76,13 @@ test.describe('Service Pages Tests', () => {
         ).toBeVisible();
       });
 
-      test('should display sidebar with testimonial', async ({ page }) => {
+      test('should display sidebar', async ({ page }) => {
         // Check sidebar
         await expect(page.locator('.service-sidebar')).toBeVisible();
-        
-        // Check customer testimonial
-        await expect(page.locator('.customer-testimonial')).toBeVisible();
-        await expect(page.locator('.customer-testimonial h4')).toContainText('Customer Review');
-        await expect(page.locator('.customer-testimonial blockquote')).toBeVisible();
-        await expect(page.locator('.customer-testimonial cite')).toBeVisible();
+
+        // The placeholder reviews were removed in December 2026. Only real,
+        // attributable customer reviews may go back (.customer-testimonial).
+        await expect(page.locator('.customer-testimonial')).toHaveCount(0);
         
         // Check service stats
         await expect(page.locator('.service-stats')).toBeVisible();
